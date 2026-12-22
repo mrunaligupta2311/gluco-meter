@@ -1,0 +1,17 @@
+.settings-panel{max-width:800px;padding:27px}
+.settings-section{display:flex;gap:15px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid #edf1ef}
+.settings-icon{width:39px;height:39px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;background:#e6f5ef;color:#087f72}
+.settings-icon svg{width:19px}
+.settings-section-content{flex:1}
+.settings-section-content .panel-title{margin:2px 0 5px}
+.settings-section-content>p{font-size:11px;color:#8c9a95;margin:0 0 15px}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 0;border-top:1px solid #f0f3f1}
+.setting-row strong,.setting-row span{display:block}
+.setting-row strong{font-size:12px;color:#355149}
+.setting-row span{font-size:10px;color:#91a09b;margin-top:5px}
+.switch{width:39px;height:22px;flex-shrink:0;border:0;border-radius:20px;background:#cbd5d0;padding:3px;transition:.2s}
+.switch:after{content:'';display:block;width:16px;height:16px;border-radius:50%;background:white;transition:.2s}
+.switch.on{background:#098b7b}
+.switch.on:after{transform:translateX(17px)}
+.settings-saved{font-size:11px;color:#087f72}
+@media(max-width:500px){.settings-section{gap:10px}.settings-panel{padding:19px}}

@@ -1,0 +1,16 @@
+@import './styles/pages.css';
+
+.app-container {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.page-heading {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.text-muted {
+  color: var(--color-muted);
+}

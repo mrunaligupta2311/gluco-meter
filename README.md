@@ -1,0 +1,215 @@
+# Gluco Meter
+
+A full-stack blood glucose tracking and monitoring application built with React, Node.js, Express and PostgreSQL.
+
+## Features
+
+- User registration and secure login
+- bcrypt password hashing and JWT authentication
+- Create, view, update and delete glucose readings
+- Four daily slots: Morning, After Breakfast, After Lunch and After Dinner
+- Glucose validation: 40–600 mg/dL
+- One reading per slot per day
+- Daily, month-to-date and monthly reports
+- Dashboard statistics and weekly trend chart
+- User-specific data access
+- Paginated reading history
+
+## Tech Stack
+
+- Frontend: React, Vite, React Router, Recharts
+- Backend: Node.js, Express.js
+- Database: PostgreSQL (Neon)
+- Authentication: JWT, bcrypt
+- Validation: Zod
+
+## Project Structure
+
+- `src/` - React frontend
+- `server/src/` - Express backend
+- `server/src/controllers/` - API controllers
+- `server/src/routes/` - API routes
+- `server/src/db/` - Database schema, migrations and seed
+- `server/src/middleware/` - Authentication and error handling
+
+## Prerequisites
+
+- Node.js 20+
+- pnpm
+- PostgreSQL database or Neon account
+
+## Installation
+
+### 1. Frontend setup
+
+From the project root:
+
+    pnpm install
+    cp -n .env.example .env
+
+Configure root `.env`:
+
+    VITE_API_URL=http://localhost:5000/api
+
+### 2. Backend setup
+
+    cd server
+    pnpm install
+    cp -n .env.example .env
+
+Configure `server/.env`:
+
+    NODE_ENV=development
+    PORT=5000
+    CLIENT_URL=http://localhost:5173
+    DATABASE_URL=your_neon_pooled_connection
+    DIRECT_URL=your_neon_direct_connection
+    JWT_SECRET=your_secure_secret_at_least_32_characters
+    JWT_EXPIRES_IN=7d
+    BCRYPT_ROUNDS=12
+
+Never commit actual credentials or environment files.
+
+### 3. Database setup
+
+From the server directory:
+
+    pnpm migrate
+    pnpm seed
+
+### 4. Start the application
+
+Start the backend from `server/`:
+
+    pnpm dev
+
+Start the frontend from the project root in another terminal:
+
+    pnpm dev
+
+Frontend: http://localhost:5173  
+Backend: http://localhost:5000
+
+## Demo Account
+
+Email: `demo@glucometer.local`  
+Password: `GlucoDemo@2026`
+
+The seed script creates synthetic readings for seven days. Re-running it does not create duplicate readings.
+
+## Testing
+
+### Frontend Tests
+
+Run from the project root:
+
+```bash
+pnpm test
+pnpm lint
+pnpm build
+```
+
+Frontend tests use Vitest and cover validation utilities, glucose readings, formatting, and input rules.
+
+### Backend Tests
+
+Run from the `server` directory:
+
+```bash
+pnpm test
+pnpm check
+```
+
+Backend tests use Node.js built-in test runner and cover authentication, reading, pagination, and report validation schemas.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | /api/auth/register | Register user |
+| POST | /api/auth/login | Login |
+| GET | /api/auth/me | Get current profile |
+| PUT | /api/auth/me | Update profile |
+| GET | /api/readings | List readings |
+| POST | /api/readings | Create reading |
+| GET | /api/readings/:id | Get reading |
+| PUT | /api/readings/:id | Update reading |
+| DELETE | /api/readings/:id | Delete reading |
+| GET | /api/reports/daily | Daily report |
+| GET | /api/reports/month-to-date | Month-to-date report |
+| GET | /api/reports/monthly | Monthly report |
+| GET | /api/reports/weekly-trend | Weekly trend |
+
+Protected endpoints require a Bearer JWT token.
+
+## Validation Rules
+
+- Glucose values must be whole numbers between 40 and 600 mg/dL.
+- Future reading dates are not allowed.
+- Only one reading per slot per day is allowed.
+- Maximum four readings per day.
+- Users can access only their own readings.
+
+## Security
+
+- Passwords are hashed using bcrypt.
+- JWT authentication protects private endpoints.
+- API inputs are validated using Zod.
+- Helmet security headers are enabled.
+- Authentication endpoints use rate limiting.
+- Environment files and secrets are excluded from Git.
+
+## Assumptions and Future Improvements
+
+- Application dates use the Asia/Kolkata timezone.
+- Each user can record four daily readings.
+- Settings preferences currently use browser local storage.
+- Future improvements may include automated reminders, doctor access and Redis caching.
+
+## License
+
+Created as a software development assessment project.
+
+
+## Docker Deployment
+
+Docker Compose runs the frontend, Express API and PostgreSQL database together.
+
+### Prerequisites
+
+- Docker Engine
+- Docker Compose
+
+### Start the application
+
+From the project root:
+
+    docker compose up --build -d
+
+Open:
+
+- Frontend: http://localhost:8080
+- Backend API: http://localhost:5000
+
+The API automatically runs database migrations during startup.
+
+### Add demo data
+
+    docker compose exec api pnpm seed
+
+Demo account:
+
+- Email: `demo@glucometer.local`
+- Password: `GlucoDemo@2026`
+
+### Stop the application
+
+    docker compose down
+
+To remove containers and the local database volume:
+
+    docker compose down -v
+
+**Warning:** `docker compose down -v` permanently deletes the local Docker database data.
+
+The Docker database is separate from the Neon database used during local development.

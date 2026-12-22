@@ -1,0 +1,9 @@
+.gm-alert{display:flex;align-items:flex-start;gap:11px;padding:13px 15px;border:1px solid;border-radius:10px;font-size:13px;line-height:1.5}
+.gm-alert-icon{flex-shrink:0;margin-top:1px}
+.gm-alert-body{display:flex;flex:1;flex-direction:column;gap:3px}
+.gm-alert-body strong{font-size:13px}.gm-alert-body span{opacity:.9}
+.gm-alert-success{background:#edf8f1;border-color:#c9ead5;color:#287c4c}
+.gm-alert-error{background:#fff0ef;border-color:#f4d0cd;color:#bd4540}
+.gm-alert-warning{background:#fff8e9;border-color:#f1e0b5;color:#98701f}
+.gm-alert-info{background:#edf6fb;border-color:#cce3f0;color:#34718e}
+.gm-alert-close{border:0;background:transparent;color:inherit;cursor:pointer;padding:2px}

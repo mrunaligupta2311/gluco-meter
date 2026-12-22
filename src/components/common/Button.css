@@ -1,0 +1,9 @@
+.gm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;font:600 14px inherit;padding:11px 17px;cursor:pointer;transition:.2s}
+.gm-btn:disabled{opacity:.55;cursor:not-allowed}
+.gm-btn-primary{background:#087f78;color:white}.gm-btn-primary:hover:not(:disabled){background:#066a65}
+.gm-btn-secondary{background:#e8f3f2;color:#126c67}.gm-btn-secondary:hover{background:#d8eae8}
+.gm-btn-outline{background:white;border-color:#dce5e4;color:#344b49}.gm-btn-outline:hover{background:#f5f9f8}
+.gm-btn-danger{background:#dc5353;color:white}.gm-btn-danger:hover{background:#c94343}
+.gm-btn-ghost{background:transparent;color:#526765}.gm-btn-ghost:hover{background:#edf3f2}
+.gm-btn-sm{padding:8px 12px;font-size:12px}.gm-btn-md{padding:11px 17px}.gm-btn-lg{padding:14px 21px;font-size:15px}
+.gm-btn-spinner{animation:gm-spin .8s linear infinite}@keyframes gm-spin{to{transform:rotate(360deg)}}

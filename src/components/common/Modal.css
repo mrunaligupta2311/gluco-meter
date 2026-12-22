@@ -1,0 +1,8 @@
+.gm-modal-overlay{position:fixed;inset:0;z-index:1000;background:#102c2b80;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.gm-modal{width:100%;max-height:90vh;overflow:auto;background:white;border-radius:16px;box-shadow:0 24px 70px #102c2b35;animation:gm-modal-in .18s ease}
+.gm-modal-sm{max-width:380px}.gm-modal-md{max-width:520px}.gm-modal-lg{max-width:760px}
+.gm-modal-header{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid #edf1f0}
+.gm-modal-header h2{font-size:18px;color:#203735;margin:0}
+.gm-modal-close{border:0;background:#f1f5f4;border-radius:8px;width:34px;height:34px;display:grid;place-items:center;color:#526765;cursor:pointer}
+.gm-modal-content{padding:22px}
+@keyframes gm-modal-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
