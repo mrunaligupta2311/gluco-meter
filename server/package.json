@@ -1,5 +1,5 @@
 {
-  "name": "gluco-meter-api",
+  "name": "glucometer-api",
   "version": "1.0.0",
   "private": true,
   "type": "module",
