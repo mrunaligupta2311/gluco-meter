@@ -103,7 +103,6 @@ function Login() {
             </div>
 
             <div className="login-options">
-              <label className="remember-option"><input type="checkbox" /> <span>Remember me</span></label>
               <button type="button" className="forgot-button" onClick={() => setError('Password recovery will be available soon.')}>Forgot password?</button>
             </div>
 

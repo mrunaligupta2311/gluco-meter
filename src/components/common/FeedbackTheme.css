@@ -1,0 +1,22 @@
+
+/* Gluco Meter — unified inline feedback */
+[role="alert"], .login-error, .form-error, .error-message,
+.profile-error, .settings-error, .reading-error {
+  border: 1px solid #f1d0cb !important;
+  background: #fff1ef !important;
+  color: #b94d45 !important;
+  border-radius: 10px !important;
+  padding: 11px 14px !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+.login-success, .form-success, .success-message,
+.profile-success, .settings-success, .reading-success {
+  border: 1px solid #c6e9dc !important;
+  background: #eaf7f2 !important;
+  color: #16795f !important;
+  border-radius: 10px !important;
+  padding: 11px 14px !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}

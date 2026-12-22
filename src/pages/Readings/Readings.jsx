@@ -1,3 +1,4 @@
+import { notify, requestConfirmation } from '../../utils/notifications';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Plus, Pencil, Trash2, Search, CalendarDays, List } from 'lucide-react';
@@ -99,13 +100,19 @@ export default function Readings() {
   };
 
   const handleDelete = async id => {
-    if (!window.confirm('Delete this reading?')) return;
+    if (!await requestConfirmation({
+      title: 'Delete reading?',
+      message: 'This glucose reading will be permanently deleted.',
+      confirmText: 'Delete reading',
+      cancelText: 'Cancel',
+      danger: true
+    })) return;
     try {
       await readingService.remove(id);
       await loadReadings();
       if (calendarMode) await loadAllReadings();
     } catch (err) {
-      window.alert(err.message || 'Unable to delete reading.');
+      notify(err.message || 'Unable to delete reading.', 'error');
     }
   };
 

@@ -6,6 +6,9 @@ import {
 import { useState } from 'react'
 import { useApp } from '../../context/AppContext'
 import './AppLayout.css'
+import NotificationHost from '../common/NotificationHost'
+import '../common/FeedbackTheme.css'
+import { requestConfirmation } from '../../utils/notifications'
 
 const navigation = [
   { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
@@ -19,9 +22,17 @@ export default function AppLayout() {
   const { user, logout } = useApp()
   const navigate = useNavigate()
 
-  const handleLogout = () => {
-    logout()
-    navigate('/login', { replace: true })
+  const handleLogout = async () => {
+    const confirmed = await requestConfirmation({
+      title: 'Sign out?',
+      message: 'Are you sure you want to sign out of your Gluco Meter account?',
+      confirmText: 'Sign out',
+      cancelText: 'Stay signed in',
+      danger: true
+    });
+    if (!confirmed) return;
+    logout();
+    navigate('/login', { replace: true });
   }
 
   return (
@@ -71,6 +82,7 @@ export default function AppLayout() {
 
         <main className="app-content"><Outlet /></main>
       </div>
-    </div>
+    <NotificationHost />
+      </div>
   )
 }

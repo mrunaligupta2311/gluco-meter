@@ -1,3 +1,4 @@
+import { notify, requestConfirmation } from '../../utils/notifications';
 import { useEffect, useState } from 'react';
 import { getTodayIndia } from '../../utils/dateUtils';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -70,7 +71,23 @@ export default function EditReading() {
         </div>
         {error && <p className="form-error">{error}</p>}
         <div className="edit-actions">
-          <button type="button" className="delete-reading" onClick={async()=>{if(window.confirm('Delete this reading?')){try{await deleteReading(id);navigate('/readings')}catch(err){setError(err.message)}}}}>Delete reading</button>
+          <button type="button" className="delete-reading" onClick={async () => {
+            const confirmed = await requestConfirmation({
+              title: 'Delete reading?',
+              message: 'This glucose reading will be permanently deleted.',
+              confirmText: 'Delete reading',
+              cancelText: 'Cancel',
+              danger: true
+            });
+            if (!confirmed) return;
+            try {
+              await deleteReading(id);
+              notify('Reading deleted successfully.', 'success');
+              navigate('/readings');
+            } catch (err) {
+              notify(err.message || 'Unable to delete reading.', 'error');
+            }
+          }}>Delete reading</button>
           <div><Link to="/readings" className="secondary-btn">Cancel</Link> <button className="primary-btn" disabled={submitting}><Save size={15}/> {submitting?'Saving...':'Save changes'}</button></div>
         </div>
       </form>

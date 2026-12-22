@@ -1,3 +1,4 @@
+import './components/common/FeedbackTheme.css';
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'

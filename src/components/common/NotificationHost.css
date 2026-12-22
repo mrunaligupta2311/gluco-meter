@@ -1,0 +1,30 @@
+
+.gm-toast{position:fixed;top:22px;right:24px;z-index:10000;display:flex;
+align-items:center;gap:12px;min-width:280px;max-width:min(440px,calc(100vw - 32px));
+padding:15px 17px;background:#fff;border:1px solid #e5eeeb;border-radius:13px;
+box-shadow:0 12px 40px #103b3720;color:#24433d;font-size:13px;font-weight:600;
+animation:gm-toast-in .22s ease-out}
+.gm-toast-success>svg{color:#159b79}.gm-toast-error>svg{color:#dc5555}
+.gm-toast-warning>svg{color:#d99a32}.gm-toast-info>svg{color:#168e80}
+.gm-toast span{flex:1}.gm-toast button{border:0;background:transparent;color:#82938e;
+cursor:pointer;display:grid;place-items:center}
+.gm-modal-backdrop{position:fixed;inset:0;z-index:10001;background:#092d29a6;
+display:grid;place-items:center;padding:20px;backdrop-filter:blur(3px)}
+.gm-confirm-modal{width:min(420px,100%);background:#fff;border-radius:19px;
+padding:29px;box-shadow:0 25px 80px #071e1b45;text-align:center;
+animation:gm-modal-in .2s ease-out}
+.gm-confirm-icon{width:54px;height:54px;margin:0 auto 17px;border-radius:16px;
+display:grid;place-items:center;background:#e5f5f0;color:#168e80}
+.gm-confirm-icon.danger{background:#fff0ed;color:#d85b50}
+.gm-confirm-modal h2{font-size:19px;color:#183c36;margin:0 0 9px}
+.gm-confirm-modal p{font-size:13px;line-height:1.65;color:#758680;margin:0}
+.gm-confirm-actions{display:flex;gap:11px;margin-top:25px}
+.gm-confirm-actions button{flex:1;border-radius:10px;padding:12px 15px;
+font-size:13px;font-weight:700;cursor:pointer}
+.gm-cancel-button{background:#f1f6f4;color:#42635a;border:1px solid #e2ebe7}
+.gm-confirm-button{background:#168e80;color:white;border:1px solid #168e80}
+.gm-confirm-button.danger{background:#d95750;border-color:#d95750}
+@keyframes gm-toast-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gm-modal-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.gm-toast{top:12px;right:12px;left:12px;min-width:0;max-width:none}
+.gm-confirm-modal{padding:24px 20px}}
