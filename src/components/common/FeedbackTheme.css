@@ -1,5 +1,5 @@
 
-/* Gluco Meter — unified inline feedback */
+/* GlucoMeter — unified inline feedback */
 [role="alert"], .login-error, .form-error, .error-message,
 .profile-error, .settings-error, .reading-error {
   border: 1px solid #f1d0cb !important;

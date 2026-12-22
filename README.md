@@ -1,4 +1,4 @@
-# Gluco Meter
+# GlucoMeter
 
 A full-stack blood glucose tracking and monitoring application built with React, Node.js, Express and PostgreSQL.
 

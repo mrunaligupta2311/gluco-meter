@@ -40,7 +40,7 @@ export function getErrorMessage(error) {
 export function handleApiError(error) {
   const message = getErrorMessage(error);
 
-  console.error('[Gluco Meter API Error]', {
+  console.error('[GlucoMeter API Error]', {
     message,
     status: error?.status,
     code: error?.code,
