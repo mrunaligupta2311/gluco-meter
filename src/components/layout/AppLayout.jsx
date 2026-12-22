@@ -25,7 +25,7 @@ export default function AppLayout() {
   const handleLogout = async () => {
     const confirmed = await requestConfirmation({
       title: 'Sign out?',
-      message: 'Are you sure you want to sign out of your GlucoMeter account?',
+      message: 'Are you sure you want to sign out of your glucometer account?',
       confirmText: 'Sign out',
       cancelText: 'Stay signed in',
       danger: true

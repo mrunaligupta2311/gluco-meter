@@ -56,6 +56,6 @@ export default function Register() {
       </form>
       <div className="register-login">Already have an account? <Link to="/login">Sign in</Link></div>
     </section>
-    <footer>© 2026 GlucoMeter · Your health, in focus</footer>
+    <footer>© 2026 glucometer · Your health, in focus</footer>
   </main>
 }

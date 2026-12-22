@@ -1,4 +1,4 @@
-export const APP_NAME = 'GlucoMeter';
+export const APP_NAME = 'glucometer';
 export const APP_SHORT_NAME = 'GM';
 
 export const API_ENDPOINTS = {

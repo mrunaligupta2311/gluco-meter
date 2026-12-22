@@ -85,7 +85,7 @@ app.use('/api', rateLimit({
 
 app.get('/', (req, res) => {
   res.json({
-    name: 'GlucoMeter API',
+    name: 'glucometer API',
     version: '1.0.0',
     status: 'running'
   });

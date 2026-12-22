@@ -7,7 +7,7 @@ const SHUTDOWN_TIMEOUT = 10000;
 let isShuttingDown = false;
 
 const server = app.listen(env.PORT, () => {
-  console.log(`GlucoMeter API running on port ${env.PORT}`);
+  console.log(`glucometer API running on port ${env.PORT}`);
   console.log(`Environment: ${env.NODE_ENV}`);
 });
 

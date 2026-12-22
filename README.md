@@ -1,4 +1,4 @@
-# GlucoMeter
+# glucometer
 
 A full-stack blood glucose tracking and monitoring application built with React, Node.js, Express and PostgreSQL.
 
@@ -87,12 +87,12 @@ Start the frontend from the project root in another terminal:
 
     pnpm dev
 
-Frontend: http://localhost:5173  
+Frontend: http://localhost:5173
 Backend: http://localhost:5000
 
 ## Demo Account
 
-Email: `demo@glucometer.local`  
+Email: `demo@glucometer.local`
 Password: `GlucoDemo@2026`
 
 The seed script creates synthetic readings for seven days. Re-running it does not create duplicate readings.

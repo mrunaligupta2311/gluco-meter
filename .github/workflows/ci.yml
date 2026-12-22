@@ -1,4 +1,4 @@
-name: GlucoMeter CI
+name: glucometer CI
 
 on:
   push:

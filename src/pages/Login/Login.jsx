@@ -123,7 +123,7 @@ function Login() {
           </div>
         </div>
 
-        <div className="login-copyright">© 2026 GlucoMeter. Made for better health awareness.</div>
+        <div className="login-copyright">© 2026 glucometer. Made for better health awareness.</div>
       </section>
     </main>
   )

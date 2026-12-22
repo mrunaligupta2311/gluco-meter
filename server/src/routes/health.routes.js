@@ -13,7 +13,7 @@ router.get('/', async (req, res) => {
     return res.status(200).json({
       success: true,
       status: 'healthy',
-      message: 'GlucoMeter API is running.',
+      message: 'glucometer API is running.',
       services: {
         api: 'healthy',
         database: 'connected'
