@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   Activity, LayoutDashboard, ClipboardList, ChartNoAxesCombined,
-  UserRound, Settings, LogOut, HeartPulse, Menu, X
+  Settings, LogOut, HeartPulse, Menu, X
 } from 'lucide-react'
 import { useState } from 'react'
 import { useApp } from '../../context/AppContext'
@@ -11,7 +11,6 @@ const navigation = [
   { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
   { label: 'Readings', path: '/readings', icon: ClipboardList },
   { label: 'Reports', path: '/reports', icon: ChartNoAxesCombined },
-  { label: 'Profile', path: '/profile', icon: UserRound },
   { label: 'Settings', path: '/settings', icon: Settings },
 ]
 
@@ -64,10 +63,10 @@ export default function AppLayout() {
         <header className="app-header">
           <button className="mobile-menu" onClick={() => setOpen(true)}><Menu /></button>
           <div className="header-label">PERSONAL HEALTH TRACKER</div>
-          <div className="header-user">
+          <NavLink to="/profile" className="header-user" aria-label="Open profile">
             <div className="header-avatar">{(user?.name?.charAt(0) || 'U').toUpperCase()}</div>
             <div><strong>{user?.name || "User"}</strong><span>Personal account</span></div>
-          </div>
+          </NavLink>
         </header>
 
         <main className="app-content"><Outlet /></main>
