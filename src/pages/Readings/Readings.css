@@ -1,43 +1,28 @@
-.reading-filters{display:flex;gap:12px;justify-content:space-between;margin-bottom:20px}
+.reading-filters{display:flex;gap:12px;justify-content:space-between;margin:20px 0}
 .reading-search{display:flex;align-items:center;gap:9px;flex:1;max-width:350px;padding:0 12px;border:1px solid #e2ebe7;border-radius:8px;color:#879994}
 .reading-search input{height:40px;min-width:0;flex:1;border:0;outline:0;font-size:12px}
 .reading-filters>input{border:1px solid #e2ebe7;border-radius:8px;padding:0 10px;color:#647771;font-size:11px}
 .reading-actions{display:flex;gap:12px}.reading-actions a,.reading-actions button{border:0;background:transparent;color:#648078;padding:4px}.reading-actions button{color:#bd6262}
-.reading-total{font-size:10px;color:#91a09b;margin-top:17px}
-@media(max-width:550px){.reading-filters{flex-direction:column}.reading-filters>input{height:40px}.reading-search{max-width:none}}
-
-.reading-pagination {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 0 2px;
-  font-size: 13px;
-  color: var(--text-secondary, #64748b);
-}
-
-.reading-pagination > div {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.reading-pagination button {
-  padding: 8px 13px;
-  border: 1px solid var(--border, #e2e8f0);
-  border-radius: 8px;
-  background: white;
-  cursor: pointer;
-}
-
-.reading-pagination button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-@media (max-width: 600px) {
-  .reading-pagination {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
+.reading-pagination{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0 2px;font-size:13px;color:#64748b}
+.reading-pagination>div{display:flex;align-items:center;gap:12px}
+.reading-pagination button{padding:8px 13px;border:1px solid #e2e8f0;border-radius:8px;background:white;cursor:pointer}
+.reading-pagination button:disabled{opacity:.45;cursor:not-allowed}
+.reading-history-tabs{display:flex;gap:8px;border-bottom:1px solid #edf1ef;padding-bottom:14px}
+.reading-history-tabs button{display:flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #e2ebe7;border-radius:8px;background:white;color:#647771;font-size:12px;cursor:pointer}
+.reading-history-tabs button.active{background:#eaf6f2;border-color:#b9e2d5;color:#087f72;font-weight:700}
+.reading-calendar{max-width:560px;margin:22px auto;padding:18px;border:1px solid #e8efeb;border-radius:12px;background:#fbfdfc}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.calendar-head h2{font-size:16px;color:#24443b;margin:0}
+.calendar-head button{width:34px;height:34px;border:1px solid #e2ebe7;border-radius:8px;background:white;color:#087f72;font-size:24px;cursor:pointer}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calendar-grid>strong{text-align:center;font-size:10px;color:#91a09b;padding:8px 0}
+.calendar-grid>button,.calendar-blank{min-height:54px;border:1px solid transparent;border-radius:8px;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#52665f}
+.calendar-grid>button{cursor:pointer}
+.calendar-grid>button.has-reading{background:#eaf6f2;border-color:#cce9dd;color:#087f72;font-weight:700}
+.calendar-grid>button.selected{outline:2px solid #098b7b;outline-offset:1px}
+.calendar-grid>button small{font-size:9px;font-weight:700}
+.calendar-legend{display:flex;align-items:center;gap:7px;margin-top:16px;font-size:10px;color:#71817b}
+.calendar-legend span:last-child{margin-left:auto}
+.calendar-dot{width:8px;height:8px;border-radius:50%;background:#098b7b}
+.calendar-clear{margin-top:12px;border:0;background:transparent;color:#087f72;font-size:11px;font-weight:700;cursor:pointer}
+@media(max-width:600px){.reading-filters,.reading-pagination{flex-direction:column;align-items:stretch}.reading-search{max-width:none}.reading-filters>input{height:40px}.calendar-grid{gap:3px}.calendar-grid>button,.calendar-blank{min-height:43px}.reading-calendar{padding:12px}}

@@ -65,3 +65,8 @@
     min-height: 220px;
   }
 }
+
+.recent-subtitle{font-size:11px;color:#91a09b;margin:5px 0 0}
+.recent-view-all{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:#087f72;padding:9px 12px;border:1px solid #dcece6;border-radius:8px}
+.recent-view-all:hover{background:#eaf6f2}
+@media(max-width:550px){.recent-heading{align-items:flex-start;gap:12px;flex-direction:column}.recent-view-all{align-self:flex-start}}

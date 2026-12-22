@@ -36,3 +36,12 @@ ON readings(user_id, reading_date DESC);
 
 CREATE INDEX IF NOT EXISTS idx_users_email
 ON users(email);
+
+
+CREATE TABLE IF NOT EXISTS user_preferences (
+    user_id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    reading_reminders BOOLEAN NOT NULL DEFAULT TRUE,
+    weekly_summary BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
