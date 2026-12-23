@@ -258,17 +258,6 @@ export async function getAnalyticsReport(req, res, next) {
       });
     }
 
-    const start = new Date(`${from}T00:00:00Z`);
-    const end = new Date(`${to}T00:00:00Z`);
-    const days = Math.round((end - start) / 86400000);
-
-    if (days > 365) {
-      return res.status(400).json({
-        success: false,
-        message: 'Date range cannot exceed 366 days.'
-      });
-    }
-
     const userId = req.user.id;
 
     const [summaryResult, trendResult, slotResult, readingsResult] =
@@ -335,9 +324,8 @@ export async function getAnalyticsReport(req, res, next) {
                WHEN 'after_breakfast' THEN 2
                WHEN 'after_lunch' THEN 3
                WHEN 'after_dinner' THEN 4
-             END
-           LIMIT 500`,
-          [userId, from, to]
+             END`,
+            [userId, from, to]
         )
       ]);
 

@@ -168,11 +168,20 @@ export default function Reports() {
               onChange={event => setTo(event.target.value)} />
           </label>
           <div className="report-presets">
-            {[7, 30, 90].map(days => (
+            {[7, 30, 90, 'all'].map(days => (
               <button key={days} type="button"
-                className={from === getPreviousDate(days - 1) && to === todayIST() ? 'active' : ''}
-                onClick={() => setRange(days)}>
-                {days}D
+                className={days === 'all'
+                  ? from === '1900-01-01' && to === todayIST() ? 'active' : ''
+                  : from === getPreviousDate(days - 1) && to === todayIST() ? 'active' : ''}
+                onClick={() => {
+                  if (days === 'all') {
+                    setFrom('1900-01-01');
+                    setTo(todayIST());
+                  } else {
+                    setRange(days);
+                  }
+                }}>
+                {days === 'all' ? 'All Time' : `${days}D`}
               </button>
             ))}
           </div>
