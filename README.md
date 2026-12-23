@@ -205,7 +205,7 @@ Open the application:
 
 ### Optional: Enable email OTP
 
-Configure your own Brevo credentials in `.env.docker` before starting the application.
+To enable email OTP, add your own `BREVO_API_KEY` and `BREVO_SENDER_EMAIL` to `.env.docker` before starting the application. Never publish these credentials.
 
 ### Stop the application
 
