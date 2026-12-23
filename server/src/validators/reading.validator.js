@@ -39,6 +39,7 @@ export const createReadingSchema = z.object({
 export const updateReadingSchema = z.object({
   date: dateSchema.optional(),
   slot: slotSchema.optional(),
+  search: z.string().trim().max(100).optional(),
   value: z.coerce.number().int().min(40).max(600).optional()
 }).refine(
   (data) => Object.keys(data).length > 0,
@@ -58,7 +59,11 @@ export const readingQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(20),
   date: queryDateSchema.optional(),
   from: queryDateSchema.optional(),
-  to: queryDateSchema.optional()
+  to: queryDateSchema.optional(),
+  slot: slotSchema.optional(),
+  search: z.string().trim().max(100).optional(),
+  sortBy: z.enum(['date', 'value', 'slot']).default('date'),
+  sortOrder: z.enum(['asc', 'desc']).default('desc')
 }).refine(
   (data) => !(data.from && data.to) || data.from <= data.to,
   { message: 'From date cannot be after to date.', path: ['from'] }

@@ -53,7 +53,7 @@ export async function createReading(req, res, next) {
 
 export async function getReadings(req, res, next) {
   try {
-    const { page, limit, date, from, to } = req.validatedQuery;
+    const { page, limit, date, from, to, slot, sortBy, sortOrder, search } = req.validatedQuery;
     const offset = (page - 1) * limit;
 
     const conditions = ['user_id = $1'];
@@ -74,7 +74,34 @@ export async function getReadings(req, res, next) {
       conditions.push(`reading_date <= $${values.length}`);
     }
 
+    if (slot) {
+      values.push(slot);
+      conditions.push(`time_slot = $${values.length}`);
+    }
+
+    if (search) {
+      values.push(`%${search}%`);
+      const index = values.length;
+      conditions.push(`(
+        reading_date::text ILIKE $${index}
+        OR time_slot ILIKE $${index}
+        OR glucose_value::text ILIKE $${index}
+      )`);
+    }
+
     const where = conditions.join(' AND ');
+    const orderColumns = {
+      date: 'reading_date',
+      value: 'glucose_value',
+      slot: `CASE time_slot
+        WHEN 'morning' THEN 1
+        WHEN 'after_breakfast' THEN 2
+        WHEN 'after_lunch' THEN 3
+        WHEN 'after_dinner' THEN 4
+      END`
+    };
+    const direction = sortOrder === 'asc' ? 'ASC' : 'DESC';
+    const orderBy = orderColumns[sortBy] || orderColumns.date;
 
     const countResult = await pool.query(
       `SELECT COUNT(*)::int AS total FROM readings WHERE ${where}`,
@@ -83,10 +110,21 @@ export async function getReadings(req, res, next) {
 
     const total = countResult.rows[0].total;
 
+    const summaryResult = await pool.query(
+      `SELECT
+         COUNT(*)::int AS count,
+         ROUND(AVG(glucose_value), 1)::float AS average,
+         MAX(glucose_value)::int AS highest,
+         MIN(glucose_value)::int AS lowest
+       FROM readings WHERE ${where}`,
+      values
+    );
+
     const result = await pool.query(
       `SELECT * FROM readings
        WHERE ${where}
-       ORDER BY reading_date DESC,
+       ORDER BY ${orderBy} ${direction},
+       reading_date DESC,
        CASE time_slot
          WHEN 'morning' THEN 1
          WHEN 'after_breakfast' THEN 2
@@ -101,6 +139,7 @@ export async function getReadings(req, res, next) {
     res.json({
       success: true,
       readings: result.rows.map(formatReading),
+      summary: summaryResult.rows[0],
       pagination: {
         page,
         limit,
