@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: Sweety
+      POSTGRES_USER: Sweety
+      POSTGRES_PASSWORD: ${DOCKER_DB_PASSWORD:?Set DOCKER_DB_PASSWORD}
+    volumes:
+      - sweety_hub_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U Sweety -d Sweety"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    image: mrunaligupta2311/sweety:api
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      CLIENT_URL: http://localhost:8080
+      DATABASE_URL: postgres://Sweety:${DOCKER_DB_PASSWORD}@db:5432/Sweety
+      DIRECT_URL: postgres://Sweety:${DOCKER_DB_PASSWORD}@db:5432/Sweety
+      JWT_SECRET: ${DOCKER_JWT_SECRET:?Set DOCKER_JWT_SECRET}
+      JWT_EXPIRES_IN: 7d
+      BCRYPT_ROUNDS: 12
+      TRUST_PROXY: "true"
+      API_RATE_LIMIT: 300
+      AUTH_RATE_LIMIT: 10
+      BREVO_API_KEY: ${BREVO_API_KEY:-}
+      BREVO_SENDER_EMAIL: ${BREVO_SENDER_EMAIL:-}
+      BREVO_SENDER_NAME: ${BREVO_SENDER_NAME:-Sweety}
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "5000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  web:
+    image: mrunaligupta2311/sweety:web
+    ports:
+      - "8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  sweety_hub_data:

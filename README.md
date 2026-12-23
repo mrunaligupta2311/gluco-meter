@@ -171,6 +171,52 @@ Protected endpoints require a Bearer JWT token.
 Created as a software development assessment project.
 
 
+## Run Using Docker Hub Images
+
+Prebuilt Sweety images are publicly available on Docker Hub:
+
+- Frontend: https://hub.docker.com/r/mrunaligupta2311/sweety
+- Image tags: `web` and `api`
+
+### Prerequisites
+- Docker Desktop or Docker Engine
+- Docker Compose
+
+### Start with prebuilt images
+
+Clone the repository:
+
+    git clone https://github.com/mrunaligupta2311/sweety.git
+    cd sweety
+
+Create your local configuration:
+
+    cp .env.docker.example .env.docker
+
+Edit `.env.docker` and provide a secure database password and JWT secret.
+
+Start the application:
+
+    docker compose --env-file .env.docker -f docker-compose.hub.yml up -d
+
+Open the application:
+
+    http://localhost:8080
+
+### Optional: Enable email OTP
+
+Configure your own Brevo credentials in `.env.docker` before starting the application.
+
+### Stop the application
+
+    docker compose --env-file .env.docker -f docker-compose.hub.yml down
+
+To remove the database volume and its data:
+
+    docker compose --env-file .env.docker -f docker-compose.hub.yml down -v
+
+**Note:** The Docker Hub setup uses a separate PostgreSQL volume. It does not connect to the original Neon database.
+
 ## Docker Deployment
 
 Docker Compose runs the frontend, Express API and PostgreSQL database together.
