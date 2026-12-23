@@ -78,9 +78,43 @@ export default function Readings() {
     return () => window.clearTimeout(timer);
   }, [calendarMode, loadAllReadings]);
 
-  const filtered = useMemo(() => readings.filter(reading =>
-    `${slotLabels[reading.slot] || reading.slot} ${reading.value} ${reading.date}`.toLowerCase().includes(query.toLowerCase())
-  ), [readings,query]);
+  useEffect(() => {
+    const refreshReadings = () => {
+      void loadReadings();
+      if (calendarMode) void loadAllReadings();
+    };
+
+    window.addEventListener('gm:readings-updated', refreshReadings);
+    return () => window.removeEventListener(
+      'gm:readings-updated',
+      refreshReadings
+    );
+  }, [calendarMode, loadReadings, loadAllReadings]);
+
+  const calendarReadings = useMemo(() => {
+    if (!calendarMode) return [];
+    return allReadings.filter(reading => {
+      const key = dateKey(reading.date);
+      return date ? key === date : key.startsWith(monthKey(month));
+    });
+  }, [calendarMode, allReadings, date, month]);
+
+  const filtered = useMemo(() => {
+    const source = calendarMode ? calendarReadings : readings;
+    return source.filter(reading =>
+      `${slotLabels[reading.slot] || reading.slot} ${reading.value} ${reading.date}`
+        .toLowerCase().includes(query.toLowerCase())
+    );
+  }, [calendarMode, calendarReadings, readings, query]);
+
+  const tableLoading = calendarMode ? calendarLoading : loading;
+  const displayedReadings = calendarMode
+    ? filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+    : filtered;
+  const displayedTotal = calendarMode ? filtered.length : pagination.total;
+  const displayedPages = calendarMode
+    ? Math.ceil(displayedTotal / PAGE_SIZE)
+    : pagination.totalPages;
 
   const counts = useMemo(() => {
     const map = {};
@@ -109,8 +143,7 @@ export default function Readings() {
     })) return;
     try {
       await readingService.remove(id);
-      await loadReadings();
-      if (calendarMode) await loadAllReadings();
+      window.dispatchEvent(new Event('gm:readings-updated'));
     } catch (err) {
       notify(err.message || 'Unable to delete reading.', 'error');
     }
@@ -131,9 +164,17 @@ export default function Readings() {
 
         {calendarMode && <section className="reading-calendar">
           <div className="calendar-head">
-            <button onClick={() => setMonth(m => new Date(m.getFullYear(),m.getMonth()-1,1))} aria-label="Previous month">‹</button>
+            <button onClick={() => {
+              setDate('');
+              setPage(1);
+              setMonth(m => new Date(m.getFullYear(), m.getMonth() - 1, 1));
+            }} aria-label="Previous month">‹</button>
             <h2>{month.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</h2>
-            <button onClick={() => setMonth(m => new Date(m.getFullYear(),m.getMonth()+1,1))} aria-label="Next month">›</button>
+            <button onClick={() => {
+              setDate('');
+              setPage(1);
+              setMonth(m => new Date(m.getFullYear(), m.getMonth() + 1, 1));
+            }} aria-label="Next month">›</button>
           </div>
           <div className="calendar-grid">
             {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(day => <strong key={day}>{day}</strong>)}
@@ -146,7 +187,7 @@ export default function Readings() {
               </button>;
             })}
           </div>
-          <div className="calendar-legend"><span className="calendar-dot"/> Recorded readings <span>{calendarLoading ? 'Loading history...' : `${allReadings.length} total readings`}</span></div>
+          <div className="calendar-legend"><span className="calendar-dot"/> Recorded readings <span>{calendarLoading ? 'Loading history...' : error ? 'History unavailable' : `${allReadings.length} total readings`}</span></div>
           {date && <button className="calendar-clear" onClick={() => {setDate('');setPage(1);}}>Clear selected date</button>}
         </section>}
 
@@ -160,7 +201,7 @@ export default function Readings() {
           <table className="data-table">
             <thead><tr><th>DATE</th><th>TIME SLOT</th><th>VALUE</th><th>ACTION</th></tr></thead>
             <tbody>
-              {!loading && filtered.map(reading => <tr key={reading.id}>
+              {!tableLoading && displayedReadings.map(reading => <tr key={reading.id}>
                 <td>{formatReadingDate(reading.date)}</td>
                 <td>{slotLabels[reading.slot] || reading.slot}</td>
                 <td><strong>{reading.value} mg/dL</strong></td>
@@ -172,15 +213,15 @@ export default function Readings() {
             </tbody>
           </table>
           {loading && <div className="empty-state">Loading readings...</div>}
-          {!loading && !filtered.length && <div className="empty-state">No readings found for this selection.</div>}
+          {!tableLoading && !filtered.length && <div className="empty-state">No readings found for this selection.</div>}
         </div>}
 
         <div className="reading-pagination">
-          <span>Showing {pagination.total ? (page-1)*PAGE_SIZE+1 : 0}–{Math.min(page*PAGE_SIZE,pagination.total)} of {pagination.total} readings</span>
+          <span>{error ? 'Reading count unavailable' : `Showing ${displayedTotal ? (page - 1) * PAGE_SIZE + 1 : 0}–${Math.min(page * PAGE_SIZE, displayedTotal)} of ${displayedTotal} readings`}</span>
           <div>
             <button disabled={loading || page <= 1} onClick={() => setPage(p => p-1)}>Previous</button>
-            <span>Page {page} of {Math.max(1,pagination.totalPages)}</span>
-            <button disabled={loading || page >= pagination.totalPages} onClick={() => setPage(p => p+1)}>Next</button>
+            <span>Page {page} of {Math.max(1,displayedPages)}</span>
+            <button disabled={loading || page >= displayedPages} onClick={() => setPage(p => p+1)}>Next</button>
           </div>
         </div>
       </section>

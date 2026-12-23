@@ -28,7 +28,11 @@ function WeeklyTrendTooltip({ active, payload, label }) {
 }
 
 export default function Dashboard() {
-  const { readings, user, dashboardSummary, weeklyTrend, dashboardLoading } = useApp();
+  const {
+    readings, user, dashboardSummary, weeklyTrend,
+    dashboardLoading, readingsLoading, readingsError,
+    dashboardSummaryError, weeklyTrendError
+  } = useApp();
   const today = getTodayIndia();
   const todays = readings.filter(r => dateKey(r.date) === today);
   const cutoff = new Date(`${today}T12:00:00`);
@@ -62,17 +66,22 @@ export default function Dashboard() {
         <Link to="/readings/add" className="primary-btn"><Plus size={17}/> Add reading</Link>
       </div>
 
-      <div className="stat-grid">
-        <div className="stat-card"><div className="stat-label">TOTAL READINGS</div><div className="stat-value">{dashboardSummary.count}</div><div className="stat-unit">All recorded readings</div></div>
-        <div className="stat-card"><div className="stat-label">AVERAGE GLUCOSE</div><div className="stat-value">{hasReadings ? Number(dashboardSummary.average).toFixed(1) : '—'}</div><div className="stat-unit">mg/dL · Recorded data</div></div>
-        <div className="stat-card"><div className="stat-label">HIGHEST READING</div><div className="stat-value">{hasReadings ? dashboardSummary.highest : '—'}</div><div className="stat-unit">mg/dL · Recorded data</div></div>
-        <div className="stat-card"><div className="stat-label">LOWEST READING</div><div className="stat-value">{hasReadings ? dashboardSummary.lowest : '—'}</div><div className="stat-unit">mg/dL · Recorded data</div></div>
-      </div>
+      {dashboardSummaryError ? (
+        <div className="empty-state">Unable to load dashboard statistics: {dashboardSummaryError}</div>
+      ) : (
+        <div className="stat-grid">
+          <div className="stat-card"><div className="stat-label">TOTAL READINGS</div><div className="stat-value">{dashboardSummary.count}</div><div className="stat-unit">All recorded readings</div></div>
+          <div className="stat-card"><div className="stat-label">AVERAGE GLUCOSE</div><div className="stat-value">{hasReadings ? Number(dashboardSummary.average).toFixed(1) : '—'}</div><div className="stat-unit">mg/dL · Recorded data</div></div>
+          <div className="stat-card"><div className="stat-label">HIGHEST READING</div><div className="stat-value">{hasReadings ? dashboardSummary.highest : '—'}</div><div className="stat-unit">mg/dL · Recorded data</div></div>
+          <div className="stat-card"><div className="stat-label">LOWEST READING</div><div className="stat-value">{hasReadings ? dashboardSummary.lowest : '—'}</div><div className="stat-unit">mg/dL · Recorded data</div></div>
+        </div>
+      )}
 
       <div className="dashboard-grid">
         <section className="panel dashboard-chart">
           <div className="dashboard-panel-head"><div><h2 className="panel-title">Glucose overview</h2><p>Daily average · Last 7 days</p></div><Activity size={20}/></div>
           {dashboardLoading ? <div className="empty-state">Loading glucose overview...</div> :
+            weeklyTrendError ? <div className="empty-state">Unable to load glucose trend: {weeklyTrendError}</div> :
             chart.some(item => item.value !== null) ?
               <div className="dashboard-chart-visual"><ResponsiveContainer width="100%" height={240}><LineChart data={chart}><CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#edf2ef"/><XAxis dataKey="name" tick={{fontSize:10}}/><YAxis tick={{fontSize:10}}/><Tooltip content={<WeeklyTrendTooltip/>}/><Line type="monotone" dataKey="value" connectNulls={false} stroke="#098b7b" strokeWidth={3} dot={{r:4}}/></LineChart></ResponsiveContainer></div>
               : <div className="empty-state">No readings available yet.</div>}
@@ -81,7 +90,10 @@ export default function Dashboard() {
         <section className="panel today-panel">
           <h2 className="panel-title">Today's readings</h2>
           <div className="today-count">{todays.length}<span> / 4 slots</span></div>
-          {todays.length ? todays.map(r => <div className="today-row" key={r.id}><span>{slotLabels[r.slot] || r.slot}</span><strong>{r.value} <small>mg/dL</small></strong></div>) : <div className="empty-state">No readings recorded today.</div>}
+          {readingsLoading ? <div className="empty-state">Loading today's readings...</div> :
+            readingsError ? <div className="empty-state">Unable to load readings: {readingsError}</div> :
+            todays.length ? todays.map(r => <div className="today-row" key={r.id}><span>{slotLabels[r.slot] || r.slot}</span><strong>{r.value} <small>mg/dL</small></strong></div>) :
+            <div className="empty-state">No readings recorded today.</div>}
           <Link to="/readings/add" className="today-add"><Plus size={15}/> Add a reading</Link>
         </section>
       </div>
@@ -97,8 +109,16 @@ export default function Dashboard() {
           <table className="data-table">
             <thead><tr><th>DATE</th><th>TIME SLOT</th><th>GLUCOSE</th></tr></thead>
             <tbody>
-              {recent.map(r => <tr key={r.id}><td>{formatReadingDate(r.date)}</td><td>{slotLabels[r.slot] || r.slot}</td><td><strong>{r.value} mg/dL</strong></td></tr>)}
-              {!recent.length && <tr><td colSpan="3" className="dashboard-table-empty">No readings recorded in the last 7 days.</td></tr>}
+              {readingsError ? (
+                <tr><td colSpan="3" className="dashboard-table-empty">Unable to load reading history: {readingsError}</td></tr>
+              ) : readingsLoading ? (
+                <tr><td colSpan="3" className="dashboard-table-empty">Loading reading history...</td></tr>
+              ) : (
+                <>
+                  {recent.map(r => <tr key={r.id}><td>{formatReadingDate(r.date)}</td><td>{slotLabels[r.slot] || r.slot}</td><td><strong>{r.value} mg/dL</strong></td></tr>)}
+                  {!recent.length && <tr><td colSpan="3" className="dashboard-table-empty">No readings recorded in the last 7 days.</td></tr>}
+                </>
+              )}
             </tbody>
           </table>
         </div>

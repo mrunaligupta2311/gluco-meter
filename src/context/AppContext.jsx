@@ -15,29 +15,48 @@ const EMPTY_SUMMARY = {
 export function AppProvider({ children }) {
   const [readings, setReadings] = useState([]);
   const [readingsLoading, setReadingsLoading] = useState(false);
+  const [readingsError, setReadingsError] = useState('');
   const [dashboardSummary, setDashboardSummary] = useState(EMPTY_SUMMARY);
+  const [dashboardSummaryError, setDashboardSummaryError] = useState('');
   const [dashboardLoading, setDashboardLoading] = useState(true);
   const [weeklyTrend, setWeeklyTrend] = useState([]);
+  const [weeklyTrendError, setWeeklyTrendError] = useState('');
   const [user, setUser] = useState(authService.getCurrentUser);
   const [authLoading, setAuthLoading] = useState(true);
 
   const loadDashboardSummary = useCallback(async () => {
+    setDashboardSummaryError('');
     try {
       const response = await reportService.getDashboardSummary();
-      setDashboardSummary(response.summary || EMPTY_SUMMARY);
+
+      if (!response?.summary || typeof response.summary !== 'object') {
+        throw new Error('The server returned an invalid dashboard summary.');
+      }
+
+      setDashboardSummary(response.summary);
       return response;
     } catch (error) {
+      setDashboardSummary(EMPTY_SUMMARY);
+      setDashboardSummaryError(error.message || 'Unable to load dashboard summary.');
       console.error('Unable to load dashboard summary:', error);
       return null;
     }
   }, []);
 
   const loadWeeklyTrend = useCallback(async () => {
+    setWeeklyTrendError('');
     try {
       const response = await reportService.getWeeklyTrend();
-      setWeeklyTrend(response.trend || []);
+
+      if (!Array.isArray(response?.trend)) {
+        throw new Error('The server returned an invalid glucose trend.');
+      }
+
+      setWeeklyTrend(response.trend);
       return response;
     } catch (error) {
+      setWeeklyTrend([]);
+      setWeeklyTrendError(error.message || 'Unable to load glucose trend.');
       console.error('Unable to load weekly trend:', error);
       return null;
     }
@@ -57,13 +76,23 @@ export function AppProvider({ children }) {
 
   const loadReadings = useCallback(async () => {
     setReadingsLoading(true);
+    setReadingsError('');
     try {
       const response = await readingService.getAll({
         page: 1,
         limit: 100
       });
-      setReadings(response.readings || []);
+
+      if (!Array.isArray(response?.readings)) {
+        throw new Error('The server returned invalid reading data.');
+      }
+
+      setReadings(response.readings);
       return response;
+    } catch (error) {
+      setReadings([]);
+      setReadingsError(error.message || 'Unable to load readings.');
+      throw error;
     } finally {
       setReadingsLoading(false);
     }
@@ -95,34 +124,31 @@ export function AppProvider({ children }) {
     authService.logout();
     setUser(null);
     setReadings([]);
+    setReadingsError('');
     setDashboardSummary(EMPTY_SUMMARY);
+    setDashboardSummaryError('');
     setWeeklyTrend([]);
+    setWeeklyTrendError('');
   };
 
   const addReading = async (reading) => {
     const response = await readingService.create(reading);
-    setReadings(prev => [response.reading, ...prev]);
-    await loadDashboardData();
+    await Promise.all([loadReadings(), loadDashboardData()]);
+    window.dispatchEvent(new Event('gm:readings-updated'));
     return response;
   };
 
   const updateReading = async (id, updated) => {
     const response = await readingService.update(id, updated);
-    setReadings(prev =>
-      prev.map(r =>
-        String(r.id) === String(id) ? response.reading : r
-      )
-    );
-    await loadDashboardData();
+    await Promise.all([loadReadings(), loadDashboardData()]);
+    window.dispatchEvent(new Event('gm:readings-updated'));
     return response;
   };
 
   const deleteReading = async (id) => {
     await readingService.remove(id);
-    setReadings(prev =>
-      prev.filter(r => String(r.id) !== String(id))
-    );
-    await loadDashboardData();
+    await Promise.all([loadReadings(), loadDashboardData()]);
+    window.dispatchEvent(new Event('gm:readings-updated'));
   };
 
   useEffect(() => {
@@ -169,8 +195,11 @@ export function AppProvider({ children }) {
         if (active) {
           setUser(null);
           setReadings([]);
+          setReadingsError('');
           setDashboardSummary(EMPTY_SUMMARY);
+          setDashboardSummaryError('');
           setWeeklyTrend([]);
+          setWeeklyTrendError('');
         }
       } finally {
         if (active) setAuthLoading(false);
@@ -204,6 +233,9 @@ export function AppProvider({ children }) {
       logout,
       authLoading,
       readingsLoading,
+      readingsError,
+      dashboardSummaryError,
+      weeklyTrendError,
       loadReadings
     }}>
       {children}
