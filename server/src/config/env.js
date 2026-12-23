@@ -14,7 +14,10 @@ const schema = z.object({
   DIRECT_URL: z.string().min(1, 'DIRECT_URL is required'),
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must contain at least 32 characters'),
   JWT_EXPIRES_IN: z.string().default('7d'),
-  BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(15).default(12)
+  BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(15).default(12),
+  BREVO_API_KEY: z.string().min(1).optional(),
+  BREVO_SENDER_EMAIL: z.string().email().optional(),
+  BREVO_SENDER_NAME: z.string().default('Sweety')
 });
 
 const result = schema.safeParse(process.env);

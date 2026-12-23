@@ -1,4 +1,4 @@
-name: glucometer CI
+name: Sweety CI
 
 on:
   push:

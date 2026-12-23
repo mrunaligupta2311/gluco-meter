@@ -88,10 +88,7 @@ export function AppProvider({ children }) {
   };
 
   const register = async (details) => {
-    const response = await authService.register(details);
-    setUser(response.user);
-    await refreshUserData();
-    return response;
+    return authService.register(details);
   };
 
   const logout = () => {

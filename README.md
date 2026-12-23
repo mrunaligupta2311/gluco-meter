@@ -1,4 +1,4 @@
-# glucometer
+# Sweety
 
 A full-stack blood glucose tracking and monitoring application built with React, Node.js, Express and PostgreSQL.
 
@@ -92,7 +92,7 @@ Backend: http://localhost:5000
 
 ## Demo Account
 
-Email: `demo@glucometer.local`
+Email: `demo@Sweety.local`
 Password: `GlucoDemo@2026`
 
 The seed script creates synthetic readings for seven days. Re-running it does not create duplicate readings.
@@ -199,7 +199,7 @@ The API automatically runs database migrations during startup.
 
 Demo account:
 
-- Email: `demo@glucometer.local`
+- Email: `demo@Sweety.local`
 - Password: `GlucoDemo@2026`
 
 ### Stop the application
@@ -213,3 +213,35 @@ To remove containers and the local database volume:
 **Warning:** `docker compose down -v` permanently deletes the local Docker database data.
 
 The Docker database is separate from the Neon database used during local development.
+
+
+## Local Setup and Configuration
+
+### Requirements
+- Node.js 22 or newer
+- pnpm
+- PostgreSQL database
+
+### Frontend
+1. Install dependencies: `pnpm install`
+2. Copy `.env.example` to `.env` and configure the values.
+3. Start the frontend: `pnpm dev`
+
+### Backend
+1. Run `cd server && pnpm install`
+2. Copy `server/.env.example` to `server/.env`.
+3. Configure PostgreSQL connection strings, JWT secret, and Brevo credentials.
+4. Run database migrations: `pnpm migrate`
+5. Start the API: `pnpm dev`
+
+### Email Authentication
+Sweety supports email verification during registration, verification resending,
+and password reset through Brevo. Configure a valid Brevo API key and verified
+sender identity before testing email delivery.
+
+### Validation
+- Frontend: `pnpm lint`, `pnpm test`, `pnpm build`
+- Backend: `cd server && pnpm check && pnpm test`
+- Docker configuration: `docker compose config --quiet`
+
+Never commit real `.env` files or expose API keys, database credentials, or JWT secrets.

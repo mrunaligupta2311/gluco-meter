@@ -26,7 +26,7 @@ export default function Register() {
         email: form.email.trim(),
         password: form.password
       })
-      navigate('/dashboard', { replace: true })
+      navigate('/verify-email', { replace: true, state: { email: form.email.trim() } })
     } catch (err) {
       setError(err.message || 'Unable to create account. Please try again.')
     } finally {
@@ -37,7 +37,7 @@ export default function Register() {
   const field = (key, value) => setForm(prev => ({ ...prev, [key]: value }))
 
   return <main className="register-page">
-    <div className="register-brand"><Activity size={24}/> gluco<span>meter</span></div>
+    <div className="register-brand"><Activity size={24}/> Sweety</div>
     <section className="register-card">
       <div className="register-kicker">GET STARTED</div>
       <h1>Create your account</h1>
@@ -56,6 +56,6 @@ export default function Register() {
       </form>
       <div className="register-login">Already have an account? <Link to="/login">Sign in</Link></div>
     </section>
-    <footer>© 2026 glucometer · Your health, in focus</footer>
+    <footer>© 2026 Sweety · Your health, in focus</footer>
   </main>
 }

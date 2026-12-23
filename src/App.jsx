@@ -6,6 +6,10 @@ import './App.css';
 
 const Login = lazy(() => import('./pages/Login/Login'));
 const Register = lazy(() => import('./pages/Register/Register'));
+const VerifyEmail = lazy(() => import('./pages/AuthFlow/VerifyEmail'));
+const ForgotPassword = lazy(() => import('./pages/AuthFlow/ForgotPassword'));
+const ResetPassword = lazy(() => import('./pages/AuthFlow/ResetPassword'));
+
 const Dashboard = lazy(() => import('./pages/Dashboard/Dashboard'));
 const Readings = lazy(() => import('./pages/Readings/Readings'));
 const AddReading = lazy(() => import('./pages/AddReading/AddReading'));
@@ -43,6 +47,10 @@ function AppRoutes() {
           path="/register"
           element={<RouteGuard guestOnly><Register /></RouteGuard>}
         />
+        <Route path="/verify-email" element={<VerifyEmail />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+
 
         <Route element={<RouteGuard><AppLayout /></RouteGuard>}>
           <Route path="/dashboard" element={<Dashboard />} />

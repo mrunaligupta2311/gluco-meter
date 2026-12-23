@@ -9,6 +9,7 @@ function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [unverified, setUnverified] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const { login } = useApp()
   const navigate = useNavigate()
@@ -16,12 +17,15 @@ function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
+    setUnverified(false)
     setSubmitting(true)
 
     try {
       await login({ email: email.trim(), password })
       navigate('/dashboard', { replace: true })
     } catch (err) {
+      const errorCode = err.data?.code || err.response?.data?.code
+      setUnverified(errorCode === 'EMAIL_NOT_VERIFIED')
       setError(err.message || 'Unable to sign in. Please try again.')
     } finally {
       setSubmitting(false)
@@ -33,7 +37,7 @@ function Login() {
       <section className="login-visual">
         <div className="visual-brand">
           <div className="brand-icon"><Activity size={25} /></div>
-          <span>gluco<span>meter</span></span>
+          <span>Sweety</span>
         </div>
 
         <div className="visual-content">
@@ -74,7 +78,7 @@ function Login() {
       <section className="login-panel">
         <div className="login-mobile-brand">
           <div className="brand-icon"><Activity size={22} /></div>
-          <span>gluco<span>meter</span></span>
+          <span>Sweety</span>
         </div>
 
         <div className="login-form-wrapper">
@@ -103,10 +107,11 @@ function Login() {
             </div>
 
             <div className="login-options">
-              <button type="button" className="forgot-button" onClick={() => setError('Password recovery will be available soon.')}>Forgot password?</button>
+              <Link to="/forgot-password" className="forgot-button">Forgot password?</Link>
             </div>
 
             {error && <div className="login-error" role="alert">{error}</div>}
+            {unverified && <div className="login-verification-link"><Link to="/verify-email" state={{ email: email.trim() }}>Verify your email or resend verification link</Link></div>}
 
             <button className="login-submit" type="submit" disabled={submitting}>
               {submitting ? "Signing in..." : "Sign in"} <ArrowRight size={18} />
@@ -123,7 +128,7 @@ function Login() {
           </div>
         </div>
 
-        <div className="login-copyright">© 2026 glucometer. Made for better health awareness.</div>
+        <div className="login-copyright">© 2026 Sweety. Made for better health awareness.</div>
       </section>
     </main>
   )

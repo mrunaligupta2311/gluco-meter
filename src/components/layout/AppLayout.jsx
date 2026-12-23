@@ -25,7 +25,7 @@ export default function AppLayout() {
   const handleLogout = async () => {
     const confirmed = await requestConfirmation({
       title: 'Sign out?',
-      message: 'Are you sure you want to sign out of your glucometer account?',
+      message: 'Are you sure you want to sign out of your Sweety account?',
       confirmText: 'Sign out',
       cancelText: 'Stay signed in',
       danger: true
@@ -40,7 +40,7 @@ export default function AppLayout() {
       <aside className={`app-sidebar ${open ? 'sidebar-open' : ''}`}>
         <div className="sidebar-brand">
           <div className="sidebar-logo"><Activity size={23} /></div>
-          <span>gluco<span>meter</span></span>
+          <span>Sweety</span>
           <button className="mobile-close" onClick={() => setOpen(false)}><X /></button>
         </div>
 

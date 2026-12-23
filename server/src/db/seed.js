@@ -2,7 +2,7 @@ import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import { pool } from '../config/database.js';
 
-const email = 'demo@glucometer.local';
+const email = 'demo@Sweety.local';
 const password = 'GlucoDemo@2026';
 const name = 'Demo User';
 
@@ -31,8 +31,8 @@ try {
   );
 
   const userResult = await pool.query(
-    `INSERT INTO users (name, email, password_hash)
-     VALUES ($1, $2, $3)
+    `INSERT INTO users (name, email, password_hash, email_verified_at)
+     VALUES ($1, $2, $3, NOW())
      ON CONFLICT (email) DO NOTHING
      RETURNING id`,
     [name, email, passwordHash]

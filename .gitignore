@@ -31,3 +31,15 @@ dist-ssr
 
 # Test coverage
 coverage/
+
+# Local backup files
+*.bak
+*.backup
+*.auth-backup
+
+# Local backups
+*.bak
+*.backup
+*.auth-backup
+.auth-flow-backup/
+.gm-backup-*/

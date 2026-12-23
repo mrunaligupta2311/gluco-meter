@@ -4,7 +4,7 @@ const API_BASE_URL = (
 
 export async function apiRequest(endpoint, options = {}) {
   const token = localStorage.getItem('gm_token');
-  const isAuthRequest = /\/auth\/(login|register)$/.test(endpoint);
+  const isAuthRequest = /\/auth\/(login|register|verify-email|resend-verification|forgot-password|reset-password)$/.test(endpoint);
 
   const headers = {
     ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
