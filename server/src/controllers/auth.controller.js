@@ -1,7 +1,7 @@
 
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { randomBytes, createHash } from 'node:crypto';
+import { randomInt, createHash } from 'node:crypto';
 import { pool } from '../config/database.js';
 import { env } from '../config/env.js';
 import { sendEmail } from '../services/email.service.js';
@@ -26,56 +26,52 @@ function hashToken(token) {
   return createHash('sha256').update(token).digest('hex');
 }
 
-async function createEmailToken(userId, purpose, minutes) {
-  const rawToken = randomBytes(32).toString('hex');
-  const tokenHash = hashToken(rawToken);
+async function sendVerification(user) {
+  const otp = String(randomInt(0, 1000000)).padStart(6, '0');
+  const otpHash = hashToken(otp);
 
   await pool.query(
     `UPDATE auth_email_tokens
      SET used_at = NOW()
-     WHERE user_id = $1 AND purpose = $2 AND used_at IS NULL`,
-    [userId, purpose]
+     WHERE user_id = $1
+       AND purpose = 'verify_email'
+       AND used_at IS NULL`,
+    [user.id]
   );
 
   await pool.query(
     `INSERT INTO auth_email_tokens
       (user_id, token_hash, purpose, expires_at)
-     VALUES ($1, $2, $3, NOW() + ($4 * INTERVAL '1 minute'))`,
-    [userId, tokenHash, purpose, minutes]
+     VALUES ($1, $2, 'verify_email', NOW() + INTERVAL '10 minutes')`,
+    [user.id, otpHash]
   );
 
-  return rawToken;
-}
-
-function emailTemplate(title, message, link, button) {
-  return `
-    <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:32px;color:#173d3a">
-      <h1 style="color:#178f80">Sweety</h1>
-      <h2>${title}</h2>
-      <p style="line-height:1.7">${message}</p>
-      <p style="margin:28px 0">
-        <a href="${link}" style="background:#178f80;color:white;padding:14px 24px;border-radius:8px;text-decoration:none;font-weight:bold">${button}</a>
-      </p>
-      <p style="font-size:13px;color:#667">If you did not request this, you can ignore this email.</p>
-    </div>`;
-}
-
-async function sendVerification(user) {
-  const token = await createEmailToken(user.id, 'verify_email', 60);
-  const link = `${env.CLIENT_URL}/verify-email?token=${encodeURIComponent(token)}`;
-
-  await sendEmail({
-    to: user.email,
-    name: user.name,
-    subject: 'Verify your Sweety account',
-    html: emailTemplate(
-      'Verify your email address',
-      'Welcome to Sweety. Confirm your email address to activate your account.',
-      link,
-      'Verify email'
-    ),
-    text: `Verify your Sweety account: ${link}`
-  });
+  try {
+    await sendEmail({
+      to: user.email,
+      name: user.name,
+      subject: 'Your Sweety verification OTP',
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:32px;color:#173d3a">
+          <h1 style="color:#178f80">Sweety<span style="color:#35a77b">.</span></h1>
+          <h2>Verify your email address</h2>
+          <p>Enter this OTP to activate your Sweety account:</p>
+          <div style="margin:26px 0;padding:20px;background:#eef8f2;border-radius:12px;text-align:center">
+            <strong style="font-size:32px;letter-spacing:9px;color:#178f80">${otp}</strong>
+          </div>
+          <p>This OTP expires in 10 minutes.</p>
+          <p style="font-size:13px;color:#667">If you did not create this account, you can ignore this email.</p>
+        </div>`,
+      text: `Your Sweety email verification OTP is ${otp}. It expires in 10 minutes.`
+    });
+  } catch (error) {
+    await pool.query(
+      `UPDATE auth_email_tokens SET used_at = NOW()
+       WHERE user_id = $1 AND purpose = 'verify_email' AND token_hash = $2`,
+      [user.id, otpHash]
+    );
+    throw error;
+  }
 }
 
 export async function register(req, res, next) {
@@ -128,10 +124,19 @@ export async function login(req, res, next) {
 
     const user = result.rows[0];
 
-    if (!user || !(await bcrypt.compare(password, user.password_hash))) {
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        code: 'ACCOUNT_NOT_FOUND',
+        message: 'No account found with this email address. Please check your email or create an account.'
+      });
+    }
+
+    if (!(await bcrypt.compare(password, user.password_hash))) {
       return res.status(401).json({
         success: false,
-        message: 'Invalid email or password.'
+        code: 'INCORRECT_PASSWORD',
+        message: 'Incorrect password. Please check your password and try again.'
       });
     }
 
@@ -154,40 +159,44 @@ export async function login(req, res, next) {
   }
 }
 
+
 export async function verifyEmail(req, res, next) {
   try {
-    const tokenHash = hashToken(req.validatedBody.token);
+    const { email, otp } = req.validatedBody;
+    const otpHash = hashToken(otp);
 
     const result = await pool.query(
-      `SELECT id, user_id FROM auth_email_tokens
-       WHERE token_hash = $1
-         AND purpose = 'verify_email'
-         AND used_at IS NULL
-         AND expires_at > NOW()`,
-      [tokenHash]
+      `WITH consumed AS (
+         UPDATE auth_email_tokens
+         SET used_at = NOW()
+         WHERE token_hash = $1
+           AND purpose = 'verify_email'
+           AND used_at IS NULL
+           AND expires_at > NOW()
+           AND user_id = (
+             SELECT id FROM users
+             WHERE email = $2 AND email_verified_at IS NULL
+           )
+         RETURNING user_id
+       )
+       UPDATE users
+       SET email_verified_at = NOW(), updated_at = NOW()
+       WHERE id IN (SELECT user_id FROM consumed)
+       RETURNING id`,
+      [otpHash, email.toLowerCase()]
     );
 
-    const token = result.rows[0];
-
-    if (!token) {
+    if (!result.rows.length) {
       return res.status(400).json({
         success: false,
-        message: 'This verification link is invalid or expired. Request a new one.'
+        message: 'Invalid or expired OTP. Please request a new verification OTP.'
       });
     }
 
-    await pool.query(
-      `UPDATE users SET email_verified_at = NOW(), updated_at = NOW()
-       WHERE id = $1`,
-      [token.user_id]
-    );
-
-    await pool.query(
-      'UPDATE auth_email_tokens SET used_at = NOW() WHERE id = $1',
-      [token.id]
-    );
-
-    res.json({ success: true, message: 'Email verified successfully. You can now sign in.' });
+    return res.json({
+      success: true,
+      message: 'Email verified successfully. You can now sign in.'
+    });
   } catch (error) {
     next(error);
   }
@@ -223,6 +232,7 @@ export async function resendVerification(req, res, next) {
   }
 }
 
+
 export async function forgotPassword(req, res, next) {
   try {
     const email = req.validatedBody.email.toLowerCase();
@@ -235,34 +245,95 @@ export async function forgotPassword(req, res, next) {
 
     if (result.rows[0]) {
       const user = result.rows[0];
-      const token = await createEmailToken(user.id, 'reset_password', 30);
-      const link = `${env.CLIENT_URL}/reset-password?token=${encodeURIComponent(token)}`;
+      const otp = String(randomInt(0, 1000000)).padStart(6, '0');
+      const otpHash = hashToken(otp);
+
+      await pool.query(
+        `UPDATE auth_email_tokens
+         SET used_at = NOW()
+         WHERE user_id = $1
+           AND purpose = 'reset_password'
+           AND used_at IS NULL`,
+        [user.id]
+      );
+
+      await pool.query(
+        `INSERT INTO auth_email_tokens
+          (user_id, token_hash, purpose, expires_at)
+         VALUES ($1, $2, 'reset_password', NOW() + INTERVAL '10 minutes')`,
+        [user.id, otpHash]
+      );
 
       try {
         await sendEmail({
           to: user.email,
           name: user.name,
-          subject: 'Reset your Sweety password',
-          html: emailTemplate(
-            'Reset your password',
-            'We received a request to reset your Sweety password. This link expires in 30 minutes.',
-            link,
-            'Reset password'
-          ),
-          text: `Reset your Sweety password: ${link}`
+          subject: 'Your Sweety password reset OTP',
+          html: `
+            <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;padding:32px;color:#173d3a">
+              <h1 style="color:#178f80">Sweety</h1>
+              <h2>Password reset verification</h2>
+              <p>Use the following OTP to verify your email address and reset your password.</p>
+              <div style="margin:28px 0;padding:20px;background:#eaf7f0;border-radius:12px;text-align:center">
+                <span style="font-size:34px;font-weight:bold;letter-spacing:10px;color:#178f80">${otp}</span>
+              </div>
+              <p>This OTP expires in 10 minutes and can only be used once.</p>
+              <p style="font-size:13px;color:#667">If you did not request this, ignore this email.</p>
+            </div>`,
+          text: `Your Sweety password reset OTP is ${otp}. It expires in 10 minutes.`
         });
       } catch (error) {
-        console.error('Password reset email failed:', error.code || 'EMAIL_ERROR');
+        await pool.query(
+          `UPDATE auth_email_tokens SET used_at = NOW()
+           WHERE user_id = $1 AND purpose = 'reset_password' AND used_at IS NULL`,
+          [user.id]
+        );
+        console.error('Password reset OTP email failed:', error.code || 'EMAIL_ERROR');
         return res.status(503).json({
           success: false,
-          message: 'Unable to send the reset email right now. Please try again later.'
+          message: 'Unable to send OTP right now. Please try again later.'
         });
       }
     }
 
-    res.json({
+    return res.json({
       success: true,
-      message: 'If a verified account exists with that email, password reset instructions have been sent.'
+      message: 'If a verified account exists, a 6-digit OTP has been sent to its email address.'
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function verifyResetOtp(req, res, next) {
+  try {
+    const { email, otp } = req.validatedBody;
+
+    const result = await pool.query(
+      `SELECT t.id
+       FROM auth_email_tokens t
+       INNER JOIN users u ON u.id = t.user_id
+       WHERE u.email = $1
+         AND t.token_hash = $2
+         AND t.purpose = 'reset_password'
+         AND t.used_at IS NULL
+         AND t.expires_at > NOW()
+         AND u.email_verified_at IS NOT NULL
+       LIMIT 1`,
+      [email.toLowerCase(), hashToken(otp)]
+    );
+
+    if (!result.rows[0]) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid or expired OTP. Please check your code or request a new one.'
+      });
+    }
+
+    return res.json({
+      success: true,
+      verified: true,
+      message: 'Email verified successfully. You can now create a new password.'
     });
   } catch (error) {
     next(error);
@@ -271,16 +342,20 @@ export async function forgotPassword(req, res, next) {
 
 export async function resetPassword(req, res, next) {
   try {
-    const { token, password } = req.validatedBody;
-    const tokenHash = hashToken(token);
+    const { email, otp, password } = req.validatedBody;
 
     const result = await pool.query(
-      `SELECT id, user_id FROM auth_email_tokens
-       WHERE token_hash = $1
-         AND purpose = 'reset_password'
-         AND used_at IS NULL
-         AND expires_at > NOW()`,
-      [tokenHash]
+      `SELECT t.id, t.user_id
+       FROM auth_email_tokens t
+       INNER JOIN users u ON u.id = t.user_id
+       WHERE u.email = $1
+         AND t.token_hash = $2
+         AND t.purpose = 'reset_password'
+         AND t.used_at IS NULL
+         AND t.expires_at > NOW()
+         AND u.email_verified_at IS NOT NULL
+       LIMIT 1`,
+      [email.toLowerCase(), hashToken(otp)]
     );
 
     const record = result.rows[0];
@@ -288,7 +363,7 @@ export async function resetPassword(req, res, next) {
     if (!record) {
       return res.status(400).json({
         success: false,
-        message: 'This password reset link is invalid or expired. Request a new one.'
+        message: 'OTP is invalid or expired. Please verify your email again.'
       });
     }
 
@@ -306,7 +381,7 @@ export async function resetPassword(req, res, next) {
       [record.user_id]
     );
 
-    res.json({
+    return res.json({
       success: true,
       message: 'Password reset successfully. Please sign in with your new password.'
     });

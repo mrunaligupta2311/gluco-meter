@@ -8,7 +8,7 @@ export const registerSchema = z.object({
 });
 
 export const loginSchema = z.object({
-  email: z.string().trim().toLowerCase().email(),
+  email: z.string().trim().toLowerCase().email('Please enter a valid email address.'),
   password: z.string().min(1).max(72)
 });
 
@@ -17,11 +17,18 @@ export const emailSchema = z.object({
 });
 
 export const verifyEmailSchema = z.object({
-  token: z.string().min(32).max(200)
+  email: z.string().trim().toLowerCase().email().max(255),
+  otp: z.string().regex(/^\d{6}$/, 'OTP must contain exactly 6 digits')
+});
+
+export const verifyResetOtpSchema = z.object({
+  email: z.string().trim().toLowerCase().email().max(255),
+  otp: z.string().regex(/^\d{6}$/, 'OTP must contain exactly 6 digits')
 });
 
 export const resetPasswordSchema = z.object({
-  token: z.string().min(32).max(200),
+  email: z.string().trim().toLowerCase().email().max(255),
+  otp: z.string().regex(/^\d{6}$/, 'OTP must contain exactly 6 digits'),
   password: z.string().min(8).max(72)
 });
 

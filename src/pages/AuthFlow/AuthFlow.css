@@ -19,3 +19,192 @@
 .login-verification-link a{color:#23845e;font-weight:650}
 .forgot-button{color:#23845e;text-decoration:none}
 @media(max-width:480px){.auth-flow-card{padding:28px 22px;border-radius:18px}}
+
+
+/* Password recovery OTP flow */
+.auth-flow-progress {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 24px;
+}
+
+.auth-flow-progress span {
+  height: 5px;
+  flex: 1;
+  border-radius: 10px;
+  background: #e8eeea;
+  transition: background .2s ease;
+}
+
+.auth-flow-progress span.active {
+  background: #35a77b;
+}
+
+.auth-flow-form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.auth-flow-form .auth-flow-secondary {
+  min-height: 43px;
+  margin-top: 0;
+  border: 1px solid #dce9e1;
+  background: #f4faf6;
+  color: #23845e;
+}
+
+.auth-flow-form .auth-flow-text-button {
+  min-height: 38px;
+  margin-top: 0;
+  background: transparent;
+  color: #718078;
+  font-size: 13px;
+}
+
+.auth-flow-primary-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 49px;
+  margin-top: 20px;
+  border-radius: 10px;
+  background: #23845e;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-flow-form input {
+  letter-spacing: normal;
+}
+
+#recovery-otp {
+  text-align: center;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: 9px;
+}
+
+.auth-flow-description strong {
+  color: #23845e;
+  overflow-wrap: anywhere;
+}
+
+
+/* OTP screen visual refinement */
+.auth-flow-card {
+  width: min(100%, 460px);
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 22px 65px rgba(23, 63, 50, .09);
+}
+
+.auth-flow-brand {
+  margin-bottom: 32px;
+}
+
+.auth-flow-icon {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 22px;
+  border: 1px solid #d9eee2;
+  border-radius: 18px;
+}
+
+.auth-flow-card h1 {
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.auth-flow-description {
+  margin-bottom: 26px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.auth-flow-message {
+  margin: 0 0 18px;
+  padding: 13px 15px;
+}
+
+.auth-flow-form {
+  gap: 13px;
+}
+
+.auth-flow-form label {
+  margin-top: 3px;
+  font-size: 13px;
+}
+
+.auth-flow-otp-input {
+  min-height: 64px !important;
+  padding: 0 12px !important;
+  border: 1.5px solid #cfe4d7 !important;
+  border-radius: 14px !important;
+  background: #f9fcfa !important;
+  color: #173f32 !important;
+  font-size: 27px !important;
+  font-weight: 750 !important;
+  letter-spacing: 13px !important;
+  text-align: center;
+}
+
+.auth-flow-otp-input:focus {
+  border-color: #35a77b !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 4px rgba(53, 167, 123, .11) !important;
+}
+
+.auth-flow-otp-hint {
+  margin: -3px 0 2px;
+  color: #849188;
+  font-size: 12px;
+  text-align: center;
+}
+
+.auth-flow-form .auth-flow-verify-button {
+  min-height: 52px;
+  margin-top: 3px;
+  border-radius: 12px;
+  box-shadow: 0 7px 16px rgba(35, 132, 94, .16);
+  transition: transform .18s ease, background .18s ease;
+}
+
+.auth-flow-form .auth-flow-verify-button:not(:disabled):hover {
+  transform: translateY(-1px);
+  background: #196d4c;
+}
+
+.auth-flow-form .auth-flow-secondary {
+  min-height: 46px;
+  border-radius: 11px;
+}
+
+.auth-flow-form .auth-flow-text-button {
+  min-height: 40px;
+  color: #607369;
+}
+
+.auth-flow-link {
+  display: block;
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #edf1ee;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .auth-flow-card {
+    padding: 30px 23px;
+  }
+
+  .auth-flow-otp-input {
+    min-height: 58px !important;
+    font-size: 24px !important;
+    letter-spacing: 10px !important;
+  }
+}

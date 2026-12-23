@@ -99,7 +99,7 @@ function Login() {
               <label htmlFor="password">Password</label>
               <div className="input-wrapper">
                 <LockKeyhole size={19} />
-                <input id="password" type={showPassword ? 'text' : 'password'} placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
+                <input id="password" type={showPassword ? 'text' : 'password'} placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />
                 <button className="password-toggle" type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'}>
                   {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                 </button>
@@ -111,7 +111,7 @@ function Login() {
             </div>
 
             {error && <div className="login-error" role="alert">{error}</div>}
-            {unverified && <div className="login-verification-link"><Link to="/verify-email" state={{ email: email.trim() }}>Verify your email or resend verification link</Link></div>}
+            {unverified && <div className="login-verification-link"><Link to="/verify-email" state={{ email: email.trim() }}>Verify your email or resend verification OTP</Link></div>}
 
             <button className="login-submit" type="submit" disabled={submitting}>
               {submitting ? "Signing in..." : "Sign in"} <ArrowRight size={18} />

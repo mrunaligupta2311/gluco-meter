@@ -6,7 +6,7 @@ import { rateLimit } from 'express-rate-limit';
 import {
   register, login, getProfile, updateProfile,
   changePassword, getPreferences, updatePreferences,
-  verifyEmail, resendVerification, forgotPassword, resetPassword
+  verifyEmail, resendVerification, forgotPassword, verifyResetOtp, resetPassword
 } from '../controllers/auth.controller.js';
 
 import { authenticate } from '../middleware/auth.middleware.js';
@@ -15,7 +15,7 @@ import { validate } from '../middleware/validate.middleware.js';
 import {
   registerSchema, loginSchema, updateProfileSchema,
   changePasswordSchema, preferencesSchema, emailSchema,
-  verifyEmailSchema, resetPasswordSchema
+  verifyEmailSchema, verifyResetOtpSchema, resetPasswordSchema
 } from '../validators/auth.validator.js';
 
 const router = Router();
@@ -37,6 +37,7 @@ router.post('/login', authLimiter, validate(loginSchema), login);
 router.post('/verify-email', authLimiter, validate(verifyEmailSchema), verifyEmail);
 router.post('/resend-verification', authLimiter, validate(emailSchema), resendVerification);
 router.post('/forgot-password', authLimiter, validate(emailSchema), forgotPassword);
+router.post('/verify-reset-otp', authLimiter, validate(verifyResetOtpSchema), verifyResetOtp);
 router.post('/reset-password', authLimiter, validate(resetPasswordSchema), resetPassword);
 
 router.get('/me', authenticate, getProfile);

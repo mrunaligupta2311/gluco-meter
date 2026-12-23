@@ -9,8 +9,8 @@ export const authService = {
     return response;
   },
 
-  verifyEmail: (token) =>
-    api.post('/auth/verify-email', { token }),
+  verifyEmail: (email, otp) =>
+    api.post('/auth/verify-email', { email, otp }),
 
   resendVerification: (email) =>
     api.post('/auth/resend-verification', { email }),
@@ -18,8 +18,11 @@ export const authService = {
   forgotPassword: (email) =>
     api.post('/auth/forgot-password', { email }),
 
-  resetPassword: (token, password) =>
-    api.post('/auth/reset-password', { token, password }),
+  verifyResetOtp: (email, otp) =>
+    api.post('/auth/verify-reset-otp', { email, otp }),
+
+  resetPassword: (email, otp, password) =>
+    api.post('/auth/reset-password', { email, otp, password }),
 
   setSession: (response) => {
     if (response.token) localStorage.setItem('gm_token', response.token);
