@@ -3,6 +3,9 @@ import { api } from './apiClient';
 export const reportService = {
   getDashboardSummary: () => api.get('/reports/dashboard-summary'),
   getWeeklyTrend: () => api.get('/reports/weekly-trend'),
+  getAnalytics: (from, to) => api.get(
+    `/reports/analytics?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`
+  ),
 
 
   getDaily: (date) =>

@@ -5,7 +5,8 @@ import {
   getMonthToDateReport,
   getMonthlyReport,
   getDashboardSummary,
-  getWeeklyTrend
+  getWeeklyTrend,
+  getAnalyticsReport
 } from '../controllers/report.controller.js';
 
 import { authenticate } from '../middleware/auth.middleware.js';
@@ -21,6 +22,7 @@ router.use(authenticate);
 
 router.get('/dashboard-summary', getDashboardSummary);
 router.get('/weekly-trend', getWeeklyTrend);
+router.get('/analytics', getAnalyticsReport);
 router.get('/daily', validate(reportDateQuerySchema, 'query'), getDailyReport);
 router.get('/month-to-date', validate(reportDateQuerySchema, 'query'), getMonthToDateReport);
 router.get('/monthly', validate(reportMonthQuerySchema, 'query'), getMonthlyReport);

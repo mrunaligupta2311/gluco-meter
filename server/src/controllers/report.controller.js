@@ -245,3 +245,117 @@ export async function getWeeklyTrend(req, res, next) {
     next(error);
   }
 }
+
+
+export async function getAnalyticsReport(req, res, next) {
+  try {
+    const { from, to } = req.query;
+
+    if (!isValidDate(from) || !isValidDate(to) || from > to) {
+      return res.status(400).json({
+        success: false,
+        message: 'Valid from and to dates are required.'
+      });
+    }
+
+    const start = new Date(`${from}T00:00:00Z`);
+    const end = new Date(`${to}T00:00:00Z`);
+    const days = Math.round((end - start) / 86400000);
+
+    if (days > 365) {
+      return res.status(400).json({
+        success: false,
+        message: 'Date range cannot exceed 366 days.'
+      });
+    }
+
+    const userId = req.user.id;
+
+    const [summaryResult, trendResult, slotResult, readingsResult] =
+      await Promise.all([
+        pool.query(
+          `SELECT
+             COUNT(*)::int AS count,
+             MAX(glucose_value)::int AS highest,
+             MIN(glucose_value)::int AS lowest,
+             ROUND(AVG(glucose_value), 1)::float AS average
+           FROM readings
+           WHERE user_id = $1
+             AND reading_date BETWEEN $2 AND $3`,
+          [userId, from, to]
+        ),
+
+        pool.query(
+          `SELECT
+             reading_date::text AS date,
+             ROUND(AVG(glucose_value), 1)::float AS average,
+             MAX(glucose_value)::int AS highest,
+             MIN(glucose_value)::int AS lowest,
+             COUNT(*)::int AS count
+           FROM readings
+           WHERE user_id = $1
+             AND reading_date BETWEEN $2 AND $3
+           GROUP BY reading_date
+           ORDER BY reading_date ASC`,
+          [userId, from, to]
+        ),
+
+        pool.query(
+          `SELECT
+             time_slot AS slot,
+             COUNT(*)::int AS count,
+             ROUND(AVG(glucose_value), 1)::float AS average,
+             MAX(glucose_value)::int AS highest,
+             MIN(glucose_value)::int AS lowest
+           FROM readings
+           WHERE user_id = $1
+             AND reading_date BETWEEN $2 AND $3
+           GROUP BY time_slot
+           ORDER BY CASE time_slot
+             WHEN 'morning' THEN 1
+             WHEN 'after_breakfast' THEN 2
+             WHEN 'after_lunch' THEN 3
+             WHEN 'after_dinner' THEN 4
+           END`,
+          [userId, from, to]
+        ),
+
+        pool.query(
+          `SELECT
+             id,
+             reading_date::text AS date,
+             time_slot AS slot,
+             glucose_value AS value
+           FROM readings
+           WHERE user_id = $1
+             AND reading_date BETWEEN $2 AND $3
+           ORDER BY reading_date DESC,
+             CASE time_slot
+               WHEN 'morning' THEN 1
+               WHEN 'after_breakfast' THEN 2
+               WHEN 'after_lunch' THEN 3
+               WHEN 'after_dinner' THEN 4
+             END
+           LIMIT 500`,
+          [userId, from, to]
+        )
+      ]);
+
+    res.json({
+      success: true,
+      report: {
+        from,
+        to,
+        summary: summaryResult.rows[0],
+        trend: trendResult.rows,
+        slots: slotResult.rows,
+        readings: readingsResult.rows.map(row => ({
+          ...row,
+          value: Number(row.value)
+        }))
+      }
+    });
+  } catch (error) {
+    next(error);
+  }
+}
