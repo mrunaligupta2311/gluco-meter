@@ -4,7 +4,8 @@ A full-stack blood glucose tracking and monitoring application built with React,
 
 ## Features
 
-- User registration and secure login
+- User registration, secure login and email OTP verification
+- Password recovery using email OTP
 - bcrypt password hashing and JWT authentication
 - Create, view, update and delete glucose readings
 - Four daily slots: Morning, After Breakfast, After Lunch and After Dinner
@@ -13,7 +14,9 @@ A full-stack blood glucose tracking and monitoring application built with React,
 - Daily, month-to-date and monthly reports
 - Dashboard statistics and weekly trend chart
 - User-specific data access
-- Paginated reading history
+- Paginated reading history with advanced filters and calendar view
+- CSV export of filtered reading history
+- Analytics dashboard with daily trends and slot-wise charts
 
 ## Tech Stack
 
@@ -92,6 +95,8 @@ Backend: http://localhost:5000
 
 ## Demo Account
 
+The demo account is created by the database seed script. It is intended only for local assessment demonstrations. Change the password before using any publicly accessible deployment.
+
 Email: `demo@Sweety.local`
 Password: `GlucoDemo@2026`
 
@@ -139,6 +144,7 @@ Backend tests use Node.js built-in test runner and cover authentication, reading
 | GET | /api/reports/month-to-date | Month-to-date report |
 | GET | /api/reports/monthly | Monthly report |
 | GET | /api/reports/weekly-trend | Weekly trend |
+| GET | /api/reports/analytics | Date-range analytics |
 
 Protected endpoints require a Bearer JWT token.
 
@@ -165,6 +171,13 @@ Protected endpoints require a Bearer JWT token.
 - Each user can record four daily readings.
 - Settings preferences currently use browser local storage.
 - Future improvements may include automated reminders, doctor access and Redis caching.
+
+## Assessment Submission Notes
+
+- The repository contains the frontend, backend, database migrations and seed script.
+- Docker Compose supports both local image builds and published Docker Hub images.
+- Email OTP delivery requires the user to configure their own Brevo credentials.
+- Demo readings are synthetic sample data, not real patient records.
 
 ## License
 
