@@ -3,3 +3,9 @@
 .edit-actions{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:28px;padding-top:20px;border-top:1px solid #edf1ef}
 .delete-reading{border:0;background:transparent;color:#bd5555;font-size:11px;font-weight:700}
 @media(max-width:500px){.edit-actions{align-items:flex-start;flex-direction:column-reverse}.edit-actions>div{display:flex;gap:8px}}
+
+/* Sweety wellness theme */
+.edit-reading-panel{background:#fffefa;border:1px solid #e9eadd;border-radius:17px;box-shadow:0 8px 28px rgba(43,75,53,.05)}
+.edit-back{color:#548568}
+.edit-actions{border-color:#e9eadd}
+.delete-reading{color:#b76b5b}

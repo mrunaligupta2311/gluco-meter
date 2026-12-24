@@ -570,3 +570,23 @@
     font-size: 9px;
   }
 }
+
+/* Sweety wellness theme */
+.readings-page{color:#263d32}
+.readings-eyebrow{color:#548568}
+.reading-stat,.readings-panel{background:#fffefa;border-color:#e9eadd;box-shadow:0 5px 22px rgba(43,75,53,.045)}
+.reading-stat-icon{background:#eaf1e7;color:#47785a}
+.reading-stat-icon.stat-high{background:#faeee5;color:#bd7950}
+.reading-stat-icon.stat-low{background:#f1f0e7;color:#85875c}
+.reading-stat strong,.reading-panel-heading h2,.reading-value{color:#294638}
+.reading-record-count,.reading-history-tabs button.active,.reading-date-chip,.reading-export-button{background:#eaf1e7!important;color:#47785a!important;border-color:#d5e3d2!important}
+.reading-history-tabs button,.reading-filter-field input,.reading-filter-field select,.reading-sort-order,.advanced-reading-filters .reading-search{border-color:#e6e8dc;background:#fffefa}
+.advanced-reading-table thead th{background:#f5f6ed;color:#84917e}
+.advanced-reading-table tbody tr:hover{background:#f8f8f0}
+.glucose-status.normal{background:#eaf2e8;color:#47785a}
+.glucose-status.low{background:#f0f0e7;color:#85875c}
+.glucose-status.high{background:#faeee5;color:#bd7950}
+.calendar-grid>button.has-reading,.calendar-grid>button.selected{background:#eaf1e7;border-color:#cbdcc8;color:#47785a}
+.calendar-dot{background:#548568}
+.reading-actions a:hover{background:#eaf1e7;color:#47785a}
+.reading-pagination button:focus-visible,.reading-actions a:focus-visible,.reading-actions button:focus-visible{outline-color:#548568}

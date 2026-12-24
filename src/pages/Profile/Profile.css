@@ -6,3 +6,10 @@
 .profile-intro span{font-size:11px;color:#91a09b;margin-top:5px}
 .profile-save{margin-top:25px}
 .profile-saved{font-size:11px;color:#087f72;margin-top:18px}
+
+/* Sweety wellness theme */
+.profile-panel{background:#fffefa;border:1px solid #e9eadd;border-radius:17px;box-shadow:0 8px 28px rgba(43,75,53,.05)}
+.profile-intro{border-color:#e9eadd}
+.profile-avatar{background:#eaf1e7;color:#47785a}
+.profile-intro strong{color:#294638}
+.profile-saved{color:#548568}

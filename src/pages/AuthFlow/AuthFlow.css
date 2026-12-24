@@ -208,3 +208,19 @@
     letter-spacing: 10px !important;
   }
 }
+
+/* Sweety premium verification and recovery */
+.auth-flow-page{background:#f5f5ec}
+.auth-flow-card{background:#fffefa;border-color:#e9eadd;box-shadow:0 18px 55px rgba(43,75,53,.075)}
+.auth-flow-brand{color:#294638}
+.auth-flow-brand span{color:#789b79}
+.auth-flow-icon{background:#eaf1e7;border-color:#dce8d7;color:#548568}
+.auth-flow-card h1{color:#294638}
+.auth-flow-form input{border-color:#e6e8dc;background:#fafaf4;color:#294638}
+.auth-flow-form input:focus,.auth-flow-otp-input:focus{border-color:#789b79;box-shadow:0 0 0 3px rgba(84,133,104,.1)}
+.auth-flow-form button,.auth-flow-primary-link{background:#47785a}
+.auth-flow-form button:not(:disabled):hover,.auth-flow-primary-link:hover{background:#355f45}
+.auth-flow-link,.auth-flow-description strong,.login-verification-link a{color:#548568}
+.auth-flow-progress span.active{background:#789b79}
+.auth-flow-form .auth-flow-secondary{background:#f2f5ed;color:#47785a;border-color:#dce6d8}
+.auth-flow-otp-input{background:#fafaf4!important;border-color:#dce8d7!important;color:#294638!important}

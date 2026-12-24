@@ -3,3 +3,10 @@
 .reading-form-error{margin-top:20px;padding:11px;background:#fff0ef;border-radius:7px}
 .reading-form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:28px;padding-top:20px;border-top:1px solid #edf1ef}
 .back-link{display:flex;align-items:center;gap:7px;color:#087f72;font-size:11px;font-weight:700;margin-bottom:15px}
+
+/* Sweety wellness theme */
+.reading-form-panel{background:#fffefa;border:1px solid #e9eadd;border-radius:17px;box-shadow:0 8px 28px rgba(43,75,53,.05)}
+.form-hint{color:#899384}
+.reading-form-error{background:#faeee9;color:#a45e4c}
+.reading-form-actions{border-color:#e9eadd}
+.back-link{color:#548568}

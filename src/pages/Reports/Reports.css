@@ -40,3 +40,17 @@
 .report-error{flex-direction:column;color:#a33d3d}
 @media(max-width:850px){.report-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.report-chart-grid{grid-template-columns:1fr}}
 @media(max-width:550px){.reports-page{gap:13px}.reports-hero-icon{width:43px;height:43px}.report-toolbar{padding:13px}.report-range-controls{align-items:stretch}.report-range-controls label{flex:1;min-width:115px}.report-range-controls input{width:100%;box-sizing:border-box}.report-presets{flex:1;align-items:end}.report-presets button{flex:1}.report-export{justify-content:center;flex:1}.report-metric{padding:12px}.report-metric>strong{font-size:21px}.report-metric-top{font-size:10px}.report-chart-card,.report-detail-card{padding:13px}.report-chart{height:240px}.report-section-heading h2{font-size:13px}}
+
+/* Sweety wellness theme */
+.reports-page{color:#263d32}
+.reports-eyebrow{color:#548568}
+.reports-hero-icon,.report-metric-icon{background:#eaf1e7;color:#47785a}
+.report-toolbar,.report-chart-card,.report-detail-card,.report-metric{background:#fffefa;border-color:#e9eadd;box-shadow:0 5px 22px rgba(43,75,53,.045)}
+.report-range-heading,.report-section-heading h2,.report-detail-card .data-table td strong{color:#294638}
+.report-range-controls input,.report-presets button{border-color:#e6e8dc;background:#fffefa}
+.report-presets button.active,.report-presets button:hover{background:#eaf1e7;color:#47785a;border-color:#d5e3d2}
+.report-export{background:#47785a}
+.report-metric>strong{color:#294638}
+.report-record-count{background:#eaf1e7;color:#47785a}
+.report-detail-card .data-table th{background:#f5f6ed}
+.report-section-heading>svg,.report-spin{color:#548568}

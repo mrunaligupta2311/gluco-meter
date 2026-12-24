@@ -5,3 +5,11 @@
 .notfound-page h1{font:800 28px var(--font-heading);color:#193b36;margin:15px 0 5px}
 .notfound-page p{font-size:13px;color:#899994;margin-bottom:25px}
 .notfound-page>a{display:flex;align-items:center;gap:8px;padding:12px 18px;background:#087f72;color:white;border-radius:8px;font-size:12px;font-weight:700}
+
+/* Sweety premium empty state */
+.notfound-page{background:#f5f5ec}
+.notfound-logo{color:#47785a}
+.notfound-logo span,.notfound-page h1{color:#294638}
+.notfound-number{color:#dce8d7}
+.notfound-page>a{background:#47785a}
+.notfound-page>a:hover{background:#355f45}

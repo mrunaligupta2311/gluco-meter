@@ -2,49 +2,34 @@
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #172b2a;
-  background: #f5f8f7;
+  color: #263b32;
+  background: #f8f7f2;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  --color-primary: #087f72;
-  --color-primary-dark: #06665c;
-  --color-text: #172b2a;
-  --color-muted: #71817e;
-  --color-border: #e5ece9;
-  --color-surface: #ffffff;
-  --color-background: #f5f8f7;
+  --color-primary: #28745b;
+  --color-primary-dark: #205d49;
+  --color-text: #263b32;
+  --color-muted: #89948b;
+  --color-border: #e9e8df;
+  --color-surface: #fffefa;
+  --color-background: #f8f7f2;
   --font-heading: 'Manrope', sans-serif;
+  --color-sage: #e9f0e7;
+  --color-peach: #f8e9df;
+  --color-cream: #f4f0e5;
+  --shadow-card: 0 5px 22px rgba(48, 67, 51, .045);
 }
 
-* {
-  box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: var(--color-background);
 }
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-#root {
-  min-height: 100vh;
-}
+button,input,textarea,select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+#root { min-height: 100vh; }
+::selection { background: #d9e9dc; color: #205d49; }

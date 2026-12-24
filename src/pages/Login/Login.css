@@ -371,3 +371,18 @@
   .login-security { margin-top: 38px; }
   .login-copyright { bottom: 17px; width: 100%; padding: 0 12px; }
 }
+
+/* Sweety premium clinical login */
+.login-page{background:#f6f5ed}
+.login-visual{background:radial-gradient(circle at 85% 15%,#587c61 0,transparent 38%),linear-gradient(145deg,#294b3b,#1c382c 78%)}
+.brand-icon{background:#66886a}
+.visual-content h1 span,.visual-tag{color:#c2d8b6}
+.visual-footer svg,.visual-card-top .live-indicator{color:#c2d8b6}
+.login-panel{background:#fffefa}
+.welcome-label,.forgot-button,.signup-prompt a{color:#548568}
+.input-wrapper{border-color:#e6e8dc;background:#fafaf4}
+.input-wrapper:focus-within{border-color:#789b79;box-shadow:0 0 0 3px rgba(84,133,104,.1)}
+.login-submit{background:#47785a}
+.login-submit:hover{background:#355f45}
+.remember-option input{accent-color:#548568}
+.login-security svg{color:#789b79}

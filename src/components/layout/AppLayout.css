@@ -1,31 +1,100 @@
-.app-layout{min-height:100vh;background:#f5f8f7}
-.app-sidebar{position:fixed;inset:0 auto 0 0;width:255px;background:#103b37;color:#fff;padding:27px 19px;display:flex;flex-direction:column;z-index:20}
-.sidebar-brand{display:flex;align-items:center;gap:11px;font:800 22px var(--font-heading);letter-spacing:-1px;padding:0 7px 43px}
-.sidebar-brand>span>span{color:#55c8b5}
-.sidebar-logo{width:39px;height:39px;display:grid;place-items:center;background:#168e80;border-radius:12px}
-.sidebar-caption{font-size:10px;letter-spacing:1.5px;color:#83aaa4;font-weight:700;padding:0 12px 13px}
-.sidebar-nav{display:grid;gap:7px}
-.sidebar-nav a{display:flex;align-items:center;gap:13px;padding:13px 12px;border-radius:9px;color:#b4ccc7;font-size:13px;font-weight:600;transition:.2s}
-.sidebar-nav a:hover,.sidebar-nav a.active{background:#1d514b;color:#fff}
-.sidebar-nav a.active{box-shadow:inset 3px 0 #51c6b2}
-.sidebar-health{margin-top:auto;padding:17px;border:1px solid #32625b;border-radius:13px;background:#194842}
-.health-icon{color:#5dd1bc;margin-bottom:11px}
-.sidebar-health strong{font-size:12px}
-.sidebar-health p{font-size:11px;line-height:1.6;color:#a9c5bf;margin-bottom:0}
-.sidebar-logout{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#b4ccc7;padding:22px 12px 5px;font-size:13px}
-.app-main{margin-left:255px;min-height:100vh}
-.app-header{height:77px;padding:0 42px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e8efec}
-.header-label{font-size:10px;font-weight:800;letter-spacing:1.4px;color:#8a9a96}
-.header-user{display:flex;align-items:center;gap:11px}
-.header-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#dff3ee;color:#087f72;font-weight:800}
-.header-user strong,.header-user span{display:block}
-.header-user strong{font-size:12px;color:#233b37}
-.header-user span{font-size:10px;color:#92a09d;margin-top:3px}
-.app-content{max-width:1500px;margin:auto;padding:36px 42px 60px}
-.mobile-menu,.mobile-close,.sidebar-overlay{display:none}
-@media(max-width:900px){.app-sidebar{width:220px}.app-main{margin-left:220px}.app-content{padding:28px 24px}.app-header{padding:0 24px}}
-@media(max-width:650px){.app-sidebar{transform:translateX(-100%);transition:transform .25s;width:270px}.app-sidebar.sidebar-open{transform:translateX(0)}.sidebar-overlay{display:block;position:fixed;inset:0;background:#071e1bcc;z-index:19}.mobile-close,.mobile-menu{display:grid;place-items:center;border:0;background:transparent;color:inherit}.mobile-close{margin-left:auto;color:white}.app-main{margin-left:0}.app-header{height:68px;padding:0 17px;gap:12px}.header-label{font-size:8px}.header-user strong{font-size:11px}.app-content{padding:25px 17px 45px}}
+.app-layout { min-height:100vh; background:var(--color-background); }
+.app-sidebar {
+  position:fixed; inset:0 auto 0 0; width:250px;
+  background:#244d3d; color:#fff; padding:30px 21px;
+  display:flex; flex-direction:column; z-index:20;
+}
+.sidebar-brand {
+  display:flex; align-items:center; gap:12px;
+  font:800 24px var(--font-heading); letter-spacing:-1.2px;
+  padding:0 8px 48px;
+}
+.sidebar-brand>span { color:#fff; }
+.sidebar-logo {
+  width:41px; height:41px; display:grid; place-items:center;
+  background:#dce9d9; color:#285b45; border-radius:13px;
+}
+.sidebar-caption {
+  font-size:10px; letter-spacing:1.6px; color:#a9c2ad;
+  font-weight:700; padding:0 12px 14px;
+}
+.sidebar-nav { display:grid; gap:7px; }
+.sidebar-nav a {
+  display:flex; align-items:center; gap:13px; padding:13px 13px;
+  border-radius:9px; color:#c2d3c4; font-size:13px;
+  font-weight:600; transition:background .2s,color .2s;
+}
+.sidebar-nav a:hover { background:#315d49; color:#fff; }
+.sidebar-nav a.active {
+  background:#e7eee2; color:#285b45;
+  box-shadow:inset 3px 0 #d59b76;
+}
+.sidebar-health {
+  margin-top:auto; padding:18px 16px;
+  border:1px solid #54745d; border-radius:12px;
+  background:#2d5945;
+}
+.health-icon { color:#e4c5a9; margin-bottom:12px; }
+.sidebar-health strong { font-size:12px; }
+.sidebar-health p {
+  font-size:11px; line-height:1.7; color:#c0d0c1; margin-bottom:0;
+}
+.sidebar-logout {
+  display:flex; align-items:center; gap:12px; border:0;
+  background:transparent; color:#c2d3c4; padding:23px 12px 5px;
+  font-size:13px;
+}
+.sidebar-logout:hover { color:#fff; }
+.app-main { margin-left:250px; min-height:100vh; }
+.app-header {
+  height:78px; padding:0 43px; display:flex; align-items:center;
+  justify-content:space-between; background:#fffefa;
+  border-bottom:1px solid var(--color-border);
+}
+.header-label {
+  font-size:10px; font-weight:700; letter-spacing:1.5px;
+  color:#92998d;
+}
+.header-user {
+  display:flex; align-items:center; gap:11px;
+  border-radius:12px; padding:5px 9px; transition:background .2s;
+}
+.header-user:hover { background:#f2f3eb; }
+.header-avatar {
+  width:39px; height:39px; border-radius:50%; display:grid;
+  place-items:center; background:#e5eee1; color:#286148; font-weight:800;
+}
+.header-user strong,.header-user span { display:block; }
+.header-user strong { font-size:12px; color:#304438; }
+.header-user span { font-size:10px; color:#92998d; margin-top:3px; }
+.header-user:focus-visible { outline:2px solid #6c9877; outline-offset:3px; }
+.app-content { max-width:1550px; margin:auto; padding:38px 43px 65px; }
+.mobile-menu,.mobile-close,.sidebar-overlay { display:none; }
 
-.header-user{text-decoration:none;cursor:pointer;border-radius:12px;padding:5px 9px;transition:background .2s}
-.header-user:hover{background:#f0f7f5}
-.header-user:focus-visible{outline:2px solid #168e80;outline-offset:3px}
+@media(max-width:900px) {
+  .app-sidebar { width:220px; }
+  .app-main { margin-left:220px; }
+  .app-content { padding:30px 25px 50px; }
+  .app-header { padding:0 25px; }
+}
+@media(max-width:650px) {
+  .app-sidebar { transform:translateX(-100%); transition:transform .25s; width:275px; }
+  .app-sidebar.sidebar-open { transform:translateX(0); }
+  .sidebar-overlay {
+    display:block; position:fixed; inset:0;
+    background:rgba(25,43,32,.48); z-index:19;
+  }
+  .mobile-close,.mobile-menu {
+    display:grid; place-items:center; border:0; background:transparent;
+  }
+  .mobile-close { margin-left:auto; color:white; }
+  .mobile-menu { color:#315541; }
+  .app-main { margin-left:0; }
+  .app-header { height:68px; padding:0 17px; gap:10px; }
+  .header-label { font-size:8px; letter-spacing:1px; }
+  .header-user { gap:7px; padding:4px; }
+  .header-user strong { font-size:11px; }
+  .header-user span { font-size:9px; }
+  .header-avatar { width:34px; height:34px; }
+  .app-content { padding:26px 17px 45px; }
+}

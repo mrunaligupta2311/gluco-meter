@@ -69,11 +69,42 @@ export default function Dashboard() {
       {dashboardSummaryError ? (
         <div className="empty-state">Unable to load dashboard statistics: {dashboardSummaryError}</div>
       ) : (
-        <div className="stat-grid">
-          <div className="stat-card"><div className="stat-label">TOTAL READINGS</div><div className="stat-value">{dashboardSummary.count}</div><div className="stat-unit">All recorded readings</div></div>
-          <div className="stat-card"><div className="stat-label">AVERAGE GLUCOSE</div><div className="stat-value">{hasReadings ? Number(dashboardSummary.average).toFixed(1) : '—'}</div><div className="stat-unit">mg/dL · Recorded data</div></div>
-          <div className="stat-card"><div className="stat-label">HIGHEST READING</div><div className="stat-value">{hasReadings ? dashboardSummary.highest : '—'}</div><div className="stat-unit">mg/dL · Recorded data</div></div>
-          <div className="stat-card"><div className="stat-label">LOWEST READING</div><div className="stat-value">{hasReadings ? dashboardSummary.lowest : '—'}</div><div className="stat-unit">mg/dL · Recorded data</div></div>
+        <div className="stat-grid dashboard-stat-grid">
+          <article className="stat-card dashboard-stat dashboard-stat-green">
+            <div className="dashboard-stat-top">
+              <span className="stat-label">TOTAL READINGS</span>
+              <span className="dashboard-stat-icon"><Activity size={19} /></span>
+            </div>
+            <div className="stat-value">{dashboardSummary.count}</div>
+            <div className="stat-unit">All recorded readings</div>
+          </article>
+
+          <article className="stat-card dashboard-stat dashboard-stat-sage">
+            <div className="dashboard-stat-top">
+              <span className="stat-label">AVERAGE GLUCOSE</span>
+              <span className="dashboard-stat-icon"><Droplets size={19} /></span>
+            </div>
+            <div className="stat-value">{hasReadings ? Number(dashboardSummary.average).toFixed(1) : '—'}</div>
+            <div className="stat-unit">mg/dL · Recorded data</div>
+          </article>
+
+          <article className="stat-card dashboard-stat dashboard-stat-peach">
+            <div className="dashboard-stat-top">
+              <span className="stat-label">HIGHEST READING</span>
+              <span className="dashboard-stat-icon"><Activity size={19} /></span>
+            </div>
+            <div className="stat-value">{hasReadings ? dashboardSummary.highest : '—'}</div>
+            <div className="stat-unit">mg/dL · Recorded data</div>
+          </article>
+
+          <article className="stat-card dashboard-stat dashboard-stat-cream">
+            <div className="dashboard-stat-top">
+              <span className="stat-label">LOWEST READING</span>
+              <span className="dashboard-stat-icon"><Droplets size={19} /></span>
+            </div>
+            <div className="stat-value">{hasReadings ? dashboardSummary.lowest : '—'}</div>
+            <div className="stat-unit">mg/dL · Recorded data</div>
+          </article>
         </div>
       )}
 
@@ -83,7 +114,7 @@ export default function Dashboard() {
           {dashboardLoading ? <div className="empty-state">Loading glucose overview...</div> :
             weeklyTrendError ? <div className="empty-state">Unable to load glucose trend: {weeklyTrendError}</div> :
             chart.some(item => item.value !== null) ?
-              <div className="dashboard-chart-visual"><ResponsiveContainer width="100%" height={240}><LineChart data={chart}><CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#edf2ef"/><XAxis dataKey="name" tick={{fontSize:10}}/><YAxis tick={{fontSize:10}}/><Tooltip content={<WeeklyTrendTooltip/>}/><Line type="monotone" dataKey="value" connectNulls={false} stroke="#098b7b" strokeWidth={3} dot={{r:4}}/></LineChart></ResponsiveContainer></div>
+              <div className="dashboard-chart-visual"><ResponsiveContainer width="100%" height={240}><LineChart data={chart}><CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e9ede4"/><XAxis dataKey="name" tick={{fontSize:10,fill:"#899386"}} axisLine={false} tickLine={false}/><YAxis tick={{fontSize:10,fill:"#899386"}} axisLine={false} tickLine={false}/><Tooltip content={<WeeklyTrendTooltip/>}/><Line type="monotone" dataKey="value" connectNulls={false} stroke="#548568" strokeWidth={3} dot={{r:4,fill:"#548568",stroke:"#fffefa",strokeWidth:2}} activeDot={{r:6,stroke:"#fffefa",strokeWidth:3}}/></LineChart></ResponsiveContainer></div>
               : <div className="empty-state">No readings available yet.</div>}
         </section>
 

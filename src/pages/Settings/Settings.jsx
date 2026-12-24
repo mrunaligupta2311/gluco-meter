@@ -1,13 +1,10 @@
-import { useEffect, useState } from 'react';
-import { Bell, LockKeyhole, Save, ShieldCheck } from 'lucide-react';
+import { useState } from 'react';
+import { LockKeyhole, ShieldCheck } from 'lucide-react';
 import { settingsService } from '../../services/settingsService';
 import '../../styles/pages.css';
 import './Settings.css';
 
 export default function Settings() {
-  const [settings, setSettings] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState('');
   const [error, setError] = useState('');
   const [password, setPassword] = useState({
@@ -17,55 +14,7 @@ export default function Settings() {
   });
   const [passwordBusy, setPasswordBusy] = useState(false);
 
-  useEffect(() => {
-    let active = true;
 
-    settingsService.get()
-      .then(response => {
-        if (!response?.preferences) {
-          throw new Error('The server did not return account preferences.');
-        }
-        if (active) setSettings(response.preferences);
-      })
-      .catch(err => {
-        if (active) setError(err.message || 'Unable to load preferences.');
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const toggle = key => {
-    if (!settings) return;
-    setSettings(current => ({ ...current, [key]: !current[key] }));
-    setSaved('');
-    setError('');
-  };
-
-  const save = async () => {
-    if (!settings) return;
-
-    setSaving(true);
-    setSaved('');
-    setError('');
-
-    try {
-      const response = await settingsService.update(settings);
-      if (!response?.preferences) {
-        throw new Error('The server did not confirm saved preferences.');
-      }
-      setSettings(response.preferences);
-      setSaved('Preferences saved to your account.');
-    } catch (err) {
-      setError(err.message || 'Unable to save preferences.');
-    } finally {
-      setSaving(false);
-    }
-  };
 
   const changePassword = async event => {
     event.preventDefault();
@@ -108,63 +57,11 @@ export default function Settings() {
       <div className="page-top">
         <div>
           <h1 className="page-title">Settings</h1>
-          <p className="page-description">Manage your security and app preferences.</p>
+          <p className="page-description">Manage your password and account security.</p>
         </div>
       </div>
 
       <section className="panel settings-panel">
-        <div className="settings-section">
-          <div className="settings-icon"><Bell /></div>
-          <div className="settings-section-content">
-            <h2 className="panel-title">Notifications</h2>
-            <p>Manage your reminder preferences.</p>
-
-            {loading ? (
-              <p className="settings-saved">Loading preferences from your account...</p>
-            ) : settings ? (
-              <>
-                <div className="setting-row">
-                  <div>
-                    <strong>Reading reminders</strong>
-                    <span>Enable reminders to record your glucose readings.</span>
-                  </div>
-                  <button
-                    type="button"
-                    className={`switch ${settings.reminders ? 'on' : ''}`}
-                    onClick={() => toggle('reminders')}
-                    aria-label="Toggle reading reminders"
-                    aria-pressed={settings.reminders}
-                  />
-                </div>
-
-                <div className="setting-row">
-                  <div>
-                    <strong>Weekly summary</strong>
-                    <span>Enable a weekly overview preference for your account.</span>
-                  </div>
-                  <button
-                    type="button"
-                    className={`switch ${settings.weekly ? 'on' : ''}`}
-                    onClick={() => toggle('weekly')}
-                    aria-label="Toggle weekly summary"
-                    aria-pressed={settings.weekly}
-                  />
-                </div>
-
-                <button
-                  className="primary-btn settings-save"
-                  onClick={save}
-                  disabled={saving || loading}
-                >
-                  <Save size={15} />
-                  {saving ? 'Saving...' : 'Save preferences'}
-                </button>
-              </>
-            ) : (
-              <p className="settings-error">Account preferences are unavailable. Retry after reconnecting to the server.</p>
-            )}
-          </div>
-        </div>
 
         <div className="settings-section">
           <div className="settings-icon"><LockKeyhole /></div>
